@@ -156,10 +156,8 @@ dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}dd.x{fon
 
 <style>
 footer{background:var(--navy);color:#dbe3f0;border-top:4px solid #e0b659;font-size:15px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}footer.band{padding-block:24px}
-dialog{max-width:min(540px,calc(100vw - 32px));border:0;border-top:6px solid #e0b659;padding:26px;background:var(--bg);color:var(--ink);border-radius:4px}dialog::backdrop{background:#0b1526cc}
 </style>
 <footer class="band"><div class="in"><span>© 2026 Saurabh Misra, Advocate</span><a href="#disclaimer">Disclaimer</a></div></footer>
-<dialog id="gate" aria-labelledby="gt"><h2 id="gt">Before you enter</h2><p>The rules of the Bar Council of India do not permit an advocate to solicit work or advertise. By continuing, you confirm that you are looking for information on your own and that there has been no advertisement or inducement by Saurabh Misra, Advocate.</p><p>What you read here is general information and not legal advice.</p><button class="btn" id="ok" type="button">I agree, continue</button></dialog>
 <script>{
 const $=i=>document.getElementById(i),pages=[...document.querySelectorAll('.page')];
 const show=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.p===h))h='home';
@@ -171,9 +169,6 @@ addEventListener('hashchange',show);show();
 $('q').oninput=()=>{const w=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
   for(const li of $('list').children){const t=(li.textContent+' '+li.dataset.k).toLowerCase(),y=w.every(x=>t.includes(x));li.style.display=y?'':'none';n+=y}
   $('none').hidden=n>0};
-let seen;try{seen=localStorage.getItem('agreed')}catch(e){}
-if(!seen)$('gate').showModal();
-$('ok').onclick=()=>{try{localStorage.setItem('agreed','1')}catch(e){}$('gate').close()};
 }</script>
 </body>
 </html>

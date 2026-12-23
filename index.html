@@ -305,10 +305,14 @@ dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}dd.x{fon
 <style>.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(20px,4vw,48px)}.con p{font-size:21px;line-height:1.45;overflow-wrap:anywhere}.con h2{font-size:18px;color:var(--hd);margin-bottom:6px}.deep{background:var(--navy);color:var(--on);min-height:44vh}</style>
 <div class="band deep"><div class="in"><h1 data-hi="संपर्क">Contact</h1><div class="con">
   <div><h2 data-hi="चैंबर">Chambers</h2><p data-hi="30 अमीर नगर,&lt;br&gt;ऐशबाग रेलवे स्टेशन के पास,&lt;br&gt;लखनऊ-226004">30 Amir Nagar,<br>Near Aishbagh Railway Station,<br>Lucknow-226004</p></div>
-  <div><h2 data-hi="फोन">Phone</h2><p><a href="tel:+919554931312">9554931312</a></p></div>
-  <div><h2 data-hi="व्हाट्सऐप">WhatsApp</h2><p><a class="btn wa" data-wa="general" href="https://wa.me/919554931312" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="व्हाट्सऐप 9554931312">WhatsApp 9554931312</span></a></p></div>
+  <div><h2 data-hi="फोन और व्हाट्सऐप">Phone and WhatsApp</h2><p><a href="tel:+919554931312">9554931312</a></p></div>
   <div><h2 data-hi="ईमेल">Email</h2><p><a href="mailto:saurabhmisra69@gmail.com">saurabhmisra69@gmail.com</a></p></div>
 </div>
+<style>.adv{margin-top:clamp(26px,4vw,42px);padding:clamp(18px,3vw,30px);border:1px solid var(--edge);border-radius:4px}.adv h2{font-size:clamp(21px,3vw,26px);color:var(--hd);margin:0 0 6px}.adv p{margin:0;max-width:44em}.adv .acts{margin:16px 0 14px}.adv a:not(.btn){color:inherit}body[data-at=contact] #fl{display:none}@media(max-width:480px){.adv .btn{width:100%;justify-content:center}}</style>
+<div class="adv"><h2 data-hi="परामर्श और लिखित विधिक राय">Advice and written legal opinions</h2>
+<p data-hi="परामर्श मौखिक रूप से या हस्ताक्षरित लिखित राय के रूप में लिया जा सकता है, चैंबर में या व्हाट्सऐप के द्वारा।">Advice can be taken orally or as a signed written opinion, at the chambers or through WhatsApp.</p>
+<div class="acts"><a class="btn wa" data-wa="advice" href="https://wa.me/919554931312" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="मौखिक परामर्श: व्हाट्सऐप">Oral consultation: WhatsApp</span></a><a class="btn wa" data-wa="opinion" href="https://wa.me/919554931312" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="लिखित विधिक राय: व्हाट्सऐप">Written legal opinion: WhatsApp</span></a></div>
+<p><a href="#advice" data-hi="लिखित राय में क्या-क्या होता है">What a written opinion contains</a></p></div>
 <style>.map{margin-top:clamp(24px,4vw,40px)}.map iframe{display:block;width:100%;height:clamp(300px,50vh,440px);border:0;border-radius:4px;background:var(--tint)}.map .btn{margin-top:14px}</style>
 <div class="map"><iframe title="Map showing the chambers at 30 Amir Nagar, Lucknow" src="https://www.google.com/maps?q=26.8352714,80.9099854&amp;z=17&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=26.8352714,80.9099854" target="_blank" rel="noopener" data-hi="गूगल मैप पर रास्ता देखें">Directions on Google Maps</a></div>
@@ -336,7 +340,7 @@ footer{background:var(--navy);color:var(--onsoft);border-top:4px solid var(--edg
 <script>{
 const $=i=>document.getElementById(i),pages=[...document.querySelectorAll('.page')];
 const show=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.p===h))h='home';
-  pages.forEach(p=>p.hidden=p.dataset.p!==h);
+  pages.forEach(p=>p.hidden=p.dataset.p!==h);document.body.dataset.at=h;
   const n=h;
   document.querySelectorAll('nav a,.key a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0)};

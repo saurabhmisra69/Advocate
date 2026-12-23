@@ -8,8 +8,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1526);--ink:light-dark(#161b24,#eceff5);--soft:light-dark(#4a5466,#b3bdcd);--line:light-dark(#d5d9e0,#2b3a54);--navy:#12284a;--tint:light-dark(#f3f0e6,#13223a);--gold:light-dark(#8a6414,#e0b659);--red:light-dark(#a3262a,#ee8b85)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--blk:#12284a;--blk2:#1d3c6b;--hl:#fffaf0;--on:#fbf5e6;--onsoft:#dccfae;--acc:#d9b45b;--accon:#12284a;--hd:#e3c477;--ln:#3b5078;--key:#12284a;--keyon:#fbf5e6;--edge:#c9a24a;--wa:#d9b45b;--wah:#e6c67a;--bg:#fbf5e6;--ink:#12284a;--soft:#4a5876;--line:#dfcfa4;--tint:#f2e6c8;--gold:#8a6414;--navy:var(--blk);--red:#a3262a}
+
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Carlito,Calibri,"Segoe UI",sans-serif;overflow-x:clip}
 .lh{font-family:Carlito,Calibri,sans-serif}:root[lang=hi] body,:root[lang=hi] .btn{font-family:Mukta,Mangal,"Noto Sans Devanagari",sans-serif}
@@ -18,10 +18,10 @@ h1,h2,h3{line-height:1.12;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(3
 p{margin:0 0 1em}a{color:inherit;text-underline-offset:3px}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1120px;margin:auto}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:0;border-radius:4px;background:#e0b659;color:#12284a;font:700 17px Carlito,Calibri,sans-serif;text-decoration:none;cursor:pointer}
-.wa{background:#0d6b45;color:#fff;gap:9px}.wa:hover{background:#0a5839}.ic{width:20px;height:20px;flex:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:0;border-radius:4px;background:var(--acc);color:var(--accon);font:700 17px Carlito,Calibri,sans-serif;text-decoration:none;cursor:pointer}
+.wa{background:var(--wa);color:#12284a;gap:9px}.wa:hover{background:var(--wah)}.ic{width:20px;height:20px;flex:none}
 .line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.acts{display:flex;flex-wrap:wrap;gap:12px}
-#fl{position:fixed;right:max(16px,2vw);bottom:calc(16px + var(--st,0px));z-index:6;border-radius:24px;min-height:48px;box-shadow:0 2px 10px #0006}
+#fl{border:2px solid #12284a;position:fixed;right:max(16px,2vw);bottom:calc(16px + var(--st,0px));z-index:6;border-radius:24px;min-height:48px;box-shadow:0 2px 10px #0006}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -36,11 +36,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .lh .c{letter-spacing:.16em;font-size:clamp(13px,2.4vw,16px);margin-top:6px}
 .lh span{display:block;font-size:15px}
 .sc{font-style:normal}@media(max-width:560px){.sc{display:none}}
-.rule{height:5px;background:var(--ink);margin:0 max(5vw,16px)}
+.rule{height:5px;background:#12284a;border-bottom:2px solid #c9a24a;margin:0 max(5vw,16px)}
 nav{display:flex;justify-content:safe center;gap:clamp(2px,2vw,18px);overflow-x:auto;padding:4px 8px}
 nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 9px;text-decoration:none;border-bottom:3px solid transparent}
 nav a[aria-current]{font-weight:700;border-color:var(--gold)}
-.key{display:flex;justify-content:center;padding:6px max(5vw,16px) 16px}.key .btn{justify-content:center;min-height:50px;font-size:19px;padding:8px 28px;text-align:center}.key .btn[aria-current]{background:#12284a;color:#fff;box-shadow:inset 0 0 0 2px #e0b659}@media(max-width:560px){.key .btn{width:100%;padding:8px 12px}}
+.key{display:flex;justify-content:center;padding:6px max(5vw,16px) 16px}.key .btn{box-shadow:inset 0 0 0 2px #c9a24a;background:var(--key);color:var(--keyon);justify-content:center;min-height:50px;font-size:19px;padding:8px 28px;text-align:center}.key .btn[aria-current]{background:#d9b45b;color:#12284a;box-shadow:inset 0 0 0 2px #12284a}@media(max-width:560px){.key .btn{width:100%;padding:8px 12px}}
 </style>
 <div class="top"><div role="group" aria-label="Language"><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="hi" lang="hi" aria-pressed="false">हिन्दी</button></div></div>
 <header>
@@ -59,15 +59,15 @@ nav a[aria-current]{font-weight:700;border-color:var(--gold)}
 
 <section class="page" data-p="home">
 <style>
-.hero{background:radial-gradient(circle at 78% 20%,#2a4a7c,#12284a 58%);color:#fff;padding-bottom:0;overflow:hidden}
+.hero{background:radial-gradient(circle at 78% 30%,#fffaf0,#f2e6c8 70%);color:var(--ink);border-top:1px solid #c9a24a;padding-bottom:0;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
 .hero .t{align-self:center;padding-bottom:clamp(20px,4vw,56px)}
-.hero p{font-size:19px;color:#dbe3f0;max-width:34em}
+.hero p{font-size:19px;color:#33456a;max-width:34em}
 .hero .in>svg{display:block;width:100%;height:auto;overflow:visible}
 .hero svg a{cursor:pointer}.hero svg text{font:700 23px Carlito,Mukta,Calibri,sans-serif;fill:#12284a}
-.hero svg a:hover .slip,.hero svg a:focus-visible .slip{fill:#ffe9b3}
+.hero svg a:hover .slip,.hero svg a:focus-visible .slip{fill:#f6e6bb}
 .hero .acts{margin:4px 0 8px}
-.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.sub a{display:block;min-height:112px;padding:18px;background:var(--navy);color:#fff;text-decoration:none}.sub a:hover{background:#1d3c6b}.sub b{display:block;font-size:21px;line-height:1.25;margin-bottom:6px}.sub span{color:#cfd9ea;font-size:16px;line-height:1.4;display:block}
+.sub{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.sub a{display:block;min-height:96px;padding:18px;background:#fffdf6;border:1px solid #c9a24a;border-left:5px solid #c9a24a;border-radius:4px;color:var(--ink);text-decoration:none}.sub a:hover{background:#f2e6c8}.sub b{display:block;font-size:21px;line-height:1.25;margin-bottom:6px}.sub span{color:var(--soft);font-size:16px;line-height:1.4;display:block}
 .late{background:var(--tint)}.when{color:var(--soft);font-size:15px;margin-bottom:.4em}
 .lead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
 .lead ul{list-style:none;margin:0;padding:0}.lead li{padding:10px 0;border-top:1px solid var(--line)}
@@ -86,18 +86,18 @@ nav a[aria-current]{font-weight:700;border-color:var(--gold)}
       <path d="M8 20H432M8 28H432M8 36H432M8 44H432M8 52H432" stroke="#cdbd95" stroke-width="1.5"/>
       <path d="M0 4a4 4 0 0 1 4-4H440a6 6 0 0 1 6 6V11H0Z" fill="var(--c)"/><rect y="57" width="446" height="11" rx="4" fill="var(--c)"/>
       <path d="M300 0H440a6 6 0 0 1 6 6V68H300Z" fill="#0b1a33" opacity=".16"/>
-      <rect x="28" y="-1" width="15" height="70" fill="#b3282c"/><rect x="398" y="-1" width="15" height="70" fill="#8d1d21"/>
+      <rect x="28" y="-1" width="15" height="70" fill="#a67c22"/><rect x="398" y="-1" width="15" height="70" fill="#856217"/>
       <rect x="68" y="16" width="306" height="42" fill="#0b1a33" opacity=".18"/>
     </g></defs>
-    <rect x="-900" y="402" width="2400" height="40" fill="#5b3a22"/><rect x="-900" y="402" width="2400" height="6" fill="#8a5c38"/>
-    <ellipse cx="282" cy="410" rx="256" ry="9" fill="#2c190c" opacity=".6"/>
-    <a href="#advice" aria-label="Legal notice and reply"><g transform="translate(34 334)"><use href="#f" style="--c:#7d2f2b"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="कानूनी नोटिस और उत्तर">Legal notice and reply</text></g></a>
-    <a href="#advice" aria-label="Appeal or revision"><g transform="translate(54 266)"><use href="#f" style="--c:#c79a45"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="अपील या पुनरीक्षण">Appeal or revision</text></g></a>
-    <a href="#advice" aria-label="Property papers"><g transform="translate(28 198)"><use href="#f" style="--c:#5f7fa8"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="संपत्ति के कागजात">Property papers</text></g></a>
-    <a href="#advice" aria-label="Second opinion"><g transform="translate(60 130)"><use href="#f" style="--c:#b8a27a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="दूसरी राय">Second opinion</text></g></a>
-    <a href="#advice" aria-label="Written opinion"><g transform="translate(40 62)"><use href="#f" style="--c:#7d2f2b"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="लिखित राय">Written opinion</text></g></a>
-    <g fill="none" stroke="#b3282c" stroke-width="9" stroke-linecap="round"><path d="M76 60C40 22 20 40 44 54S70 60 76 60C104 20 134 34 112 52S84 60 76 60"/><path d="M76 60C66 74 58 78 50 92M76 60C90 72 94 80 98 90" stroke="#8d1d21"/></g>
-    <g transform="rotate(-3 300 50)"><rect x="196" y="42" width="196" height="16" rx="8" fill="#1b1b22"/><rect x="200" y="45" width="188" height="4" rx="2" fill="#5b5f70"/><rect x="286" y="41" width="9" height="18" fill="#e0b659"/><path d="M300 39H372" stroke="#e0b659" stroke-width="4" stroke-linecap="round"/><path d="M197 44 164 50 197 56Z" fill="#e0b659"/></g>
+    <rect x="-900" y="402" width="2400" height="40" fill="#12284a"/><rect x="-900" y="402" width="2400" height="6" fill="#c9a24a"/>
+    <ellipse cx="282" cy="410" rx="256" ry="9" fill="#060f1f" opacity=".6"/>
+    <a href="#advice" aria-label="Legal notice and reply"><g transform="translate(34 334)"><use href="#f" style="--c:#12284a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="कानूनी नोटिस और उत्तर">Legal notice and reply</text></g></a>
+    <a href="#advice" aria-label="Appeal or revision"><g transform="translate(54 266)"><use href="#f" style="--c:#c9a24a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="अपील या पुनरीक्षण">Appeal or revision</text></g></a>
+    <a href="#advice" aria-label="Property papers"><g transform="translate(28 198)"><use href="#f" style="--c:#2b4a7d"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="संपत्ति के कागजात">Property papers</text></g></a>
+    <a href="#advice" aria-label="Second opinion"><g transform="translate(60 130)"><use href="#f" style="--c:#b48d3a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="दूसरी राय">Second opinion</text></g></a>
+    <a href="#advice" aria-label="Written opinion"><g transform="translate(40 62)"><use href="#f" style="--c:#12284a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="लिखित राय">Written opinion</text></g></a>
+    <g fill="none" stroke="#a67c22" stroke-width="9" stroke-linecap="round"><path d="M76 60C40 22 20 40 44 54S70 60 76 60C104 20 134 34 112 52S84 60 76 60"/><path d="M76 60C66 74 58 78 50 92M76 60C90 72 94 80 98 90" stroke="#856217"/></g>
+    <g transform="rotate(-3 300 50)"><rect x="196" y="42" width="196" height="16" rx="8" fill="#12284a"/><rect x="200" y="45" width="188" height="4" rx="2" fill="#5b5f70"/><rect x="286" y="41" width="9" height="18" fill="#e0b659"/><path d="M300 39H372" stroke="#e0b659" stroke-width="4" stroke-linecap="round"/><path d="M197 44 164 50 197 56Z" fill="#e0b659"/></g>
   </svg>
 </div></div>
 <div class="band"><div class="in"><h2 data-hi="परामर्श और लिखित विधिक राय">Advice and written legal opinions</h2><div class="sub"><a href="#advice"><b data-hi="परामर्श">Consultation</b><span data-hi="चैंबर में या व्हाट्सऐप पर">At the chambers or on WhatsApp</span></a><a href="#advice"><b data-hi="लिखित राय">Written opinion</b><span data-hi="हर मामले के लिए विशेष रूप से लिखी और उनके हस्ताक्षर सहित">Written specially for each matter and signed by him</span></a><a href="#advice"><b data-hi="दूसरी राय">Second opinion</b><span data-hi="न्यायालय में चल रहे मुकदमे पर">On a case already pending in court</span></a><a href="#advice"><b data-hi="नियमित परामर्श">Continuing advice</b><span data-hi="रेजिडेंट्स एसोसिएशन के लिए">For residents' associations</span></a></div><div class="acts" style="margin-top:18px"><a class="btn wa" data-wa="opinion" href="https://wa.me/919554931312" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="लिखित राय: व्हाट्सऐप">Written opinion: WhatsApp</span></a></div></div></div>
@@ -118,7 +118,7 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4p
 
 <section class="page" data-p="advice">
 <style>.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,60px);align-items:start}.two h2{font-size:clamp(22px,3vw,27px);margin:0 0 8px}.two .s{padding:0 0 20px;margin:0 0 22px;border-bottom:1px solid var(--line)}.two .s p{margin:0}
-.steps{background:var(--navy);color:#fff;padding:clamp(20px,3vw,32px);border-radius:4px}.steps ol{margin:0 0 20px;padding-left:1.3em}.steps li{margin:0 0 12px;padding-left:4px}.steps li::marker{color:#e0b659;font-weight:700}
+.steps{background:var(--navy);color:var(--on);padding:clamp(20px,3vw,32px);border-radius:4px}.steps ol{margin:0 0 20px;padding-left:1.3em}.steps li{margin:0 0 12px;padding-left:4px}.steps li::marker{color:var(--hd);font-weight:700}
 .mat{margin:0;padding-left:1.2em}.mat li{margin:6px 0}.note{margin:26px 0 0;color:var(--soft);font-size:16px;max-width:46em}
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.two .steps{order:-1}}</style>
 <div class="band"><div class="in"><h1 data-hi="परामर्श और लिखित विधिक राय">Advice and written legal opinions</h1>
@@ -152,7 +152,7 @@ figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:4p
 .bio{display:grid;grid-template-columns:minmax(0,44em) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-bottom:clamp(28px,4vw,48px)}.bio figure{max-width:340px}@media(max-width:820px){.bio{grid-template-columns:minmax(0,1fr)}}.bio p{margin:0 0 1em}
 dl{margin:0}dl div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 18px;padding:11px 0;border-top:1px solid var(--line)}
 dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}dd.x{font-weight:400;font-style:italic;color:var(--red)}
-.adv{margin-top:clamp(28px,4vw,44px)}.adv h2{margin:0 0 12px}.adv p{margin:0 0 1em}.adv h3{margin:20px 0 6px;font-size:19px}.adv ul{margin:0 0 1.2em;padding-left:1.2em}.adv li{margin:6px 0}.prof{align-items:start}.areas{background:var(--navy);color:#fff;padding:clamp(20px,3vw,34px)}.areas ul{margin:0;padding:0;list-style:none}.areas li{padding:9px 0;border-top:1px solid #3a5480}
+.adv{margin-top:clamp(28px,4vw,44px)}.adv h2{margin:0 0 12px}.adv p{margin:0 0 1em}.adv h3{margin:20px 0 6px;font-size:19px}.adv ul{margin:0 0 1.2em;padding-left:1.2em}.adv li{margin:6px 0}.prof{align-items:start}.areas{background:var(--navy);color:var(--on);padding:clamp(20px,3vw,34px)}.areas ul{margin:0;padding:0;list-style:none}.areas li{padding:9px 0;border-top:1px solid var(--ln)}
 @media(max-width:680px){.prof{grid-template-columns:minmax(0,1fr)}dl div{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
 <div class="band"><div class="in"><h1 data-hi="परिचय">Profile</h1>
@@ -210,7 +210,7 @@ dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}dd.x{fon
 
 
 <section class="page" data-p="contact">
-<style>.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(20px,4vw,48px)}.con p{font-size:21px;line-height:1.45;overflow-wrap:anywhere}.con h2{font-size:18px;color:#e0b659;margin-bottom:6px}.deep{background:var(--navy);color:#fff;min-height:44vh}</style>
+<style>.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(20px,4vw,48px)}.con p{font-size:21px;line-height:1.45;overflow-wrap:anywhere}.con h2{font-size:18px;color:var(--hd);margin-bottom:6px}.deep{background:var(--navy);color:var(--on);min-height:44vh}</style>
 <div class="band deep"><div class="in"><h1 data-hi="संपर्क">Contact</h1><div class="con">
   <div><h2 data-hi="चैंबर">Chambers</h2><p data-hi="30 अमीर नगर,&lt;br&gt;ऐशबाग रेलवे स्टेशन के पास,&lt;br&gt;लखनऊ-226004">30 Amir Nagar,<br>Near Aishbagh Railway Station,<br>Lucknow-226004</p></div>
   <div><h2 data-hi="फोन">Phone</h2><p><a href="tel:+919554931312">9554931312</a></p></div>
@@ -235,10 +235,10 @@ dt{color:var(--soft)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}dd.x{fon
 </main>
 
 <style>
-footer{background:var(--navy);color:#dbe3f0;border-top:4px solid #e0b659;font-size:15px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}footer.band{padding-block:24px}@media(max-width:760px){footer.band{padding-bottom:84px}}
+footer{background:var(--navy);color:var(--onsoft);border-top:4px solid var(--edge);font-size:15px}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 28px}footer.band{padding-block:24px}@media(max-width:760px){footer.band{padding-bottom:84px}}
 </style>
 <footer class="band"><div class="in"><span data-hi="© 2026 सौरभ मिश्रा, अधिवक्ता">© 2026 Saurabh Misra, Advocate</span><a href="#disclaimer" data-hi="अस्वीकरण">Disclaimer</a></div></footer>
-<style>#strip{position:fixed;inset:auto 0 0;z-index:5;background:var(--tint);color:var(--ink);border-top:4px solid #e0b659;padding:10px max(5vw,16px);font-size:15px;line-height:1.4}#strip div{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px 20px}#strip p{margin:0;flex:1}#strip[hidden]{display:none}</style>
+<style>#strip{position:fixed;inset:auto 0 0;z-index:5;background:var(--tint);color:var(--ink);border-top:4px solid var(--edge);padding:10px max(5vw,16px);font-size:15px;line-height:1.4}#strip div{max-width:1120px;margin:auto;display:flex;align-items:center;gap:10px 20px}#strip p{margin:0;flex:1}#strip[hidden]{display:none}</style>
 <a class="btn wa" id="fl" data-wa="general" href="https://wa.me/919554931312" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="व्हाट्सऐप">WhatsApp</span></a>
 <div id="strip" role="region" aria-label="Disclaimer" hidden><div><p><span data-hi="यह वेबसाइट केवल जानकारी के लिए है। यह विज्ञापन या काम माँगने का माध्यम नहीं है।">This website is only for information. It is not an advertisement or solicitation.</span> <a href="#disclaimer" data-hi="अस्वीकरण पढ़ें">Read the disclaimer</a></p><button class="btn" id="ok" type="button" data-hi="स्वीकार">Accept</button></div></div>
 <script>{

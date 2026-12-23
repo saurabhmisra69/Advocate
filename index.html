@@ -52,10 +52,10 @@ nav a[aria-current]{font-weight:700;border-color:var(--gold)}
 
 <section class="page" data-p="home">
 <style>
-.hero{background:radial-gradient(circle at 78% 30%,#fffaf0,#f2e6c8 70%);color:var(--ink);border-top:1px solid #c9a24a}
+.hero{background:radial-gradient(circle at 78% 30%,#fffaf0,#f2e6c8 70%);color:var(--ink);border-top:1px solid #c9a24a;padding-bottom:0;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:end}
-.hero .t{align-self:center}.hero form.op{justify-self:end}@media(max-width:680px){.band.hero{padding-block:26px 32px}.hero .in{gap:22px}.hero form.op{justify-self:stretch;max-width:none}}
-.hero .t p{font-size:19px;color:#33456a;max-width:34em}
+.hero .t{align-self:center;padding-bottom:clamp(20px,4vw,56px)}
+.hero p{font-size:19px;color:#33456a;max-width:34em}
 .hero .in>svg{display:block;width:100%;height:auto;overflow:visible}
 .hero svg a{cursor:pointer}.hero svg text{font:700 23px Carlito,Mukta,Calibri,sans-serif;fill:#12284a}
 .hero svg a:hover .slip,.hero svg a:focus-visible .slip{fill:#f6e6bb}
@@ -75,10 +75,25 @@ nav a[aria-current]{font-weight:700;border-color:var(--gold)}
     <p data-hi="वे आपराधिक, पारिवारिक, संपत्ति और दीवानी मामलों में पेश होते हैं।">He appears in criminal, family, property and civil matters.</p>
     <div class="acts"><a class="btn" href="#profile" data-go="areas" data-hi="कार्यक्षेत्र देखें">Areas of practice</a></div>
   </div>
-  <form class="wc3 op" aria-label="WhatsApp"><h2 data-hi="व्हाट्सऐप पर लिखें">Write on WhatsApp</h2><fieldset><legend data-hi="1. मामला किस विषय का है?">1. What is it about?</legend><div class="wq"><label><input type="radio" name="wm" data-e="a criminal matter" data-h="आपराधिक मामले"><span data-hi="आपराधिक">Criminal</span></label><label><input type="radio" name="wm" data-e="a family matter" data-h="पारिवारिक मामले"><span data-hi="पारिवारिक">Family</span></label><label><input type="radio" name="wm" data-e="a property matter" data-h="संपत्ति के मामले"><span data-hi="संपत्ति">Property</span></label><label><input type="radio" name="wm" data-e="a cheque matter" data-h="चेक के मामले"><span data-hi="चेक">Cheque</span></label><label><input type="radio" name="wm" data-e="a consumer or RERA matter" data-h="उपभोक्ता या रेरा के मामले"><span data-hi="उपभोक्ता या रेरा">Consumer or RERA</span></label><label><input type="radio" name="wm" data-e="a legal matter" data-h="एक कानूनी मामले"><span data-hi="अन्य">Other</span></label></div></fieldset>
-<fieldset><legend data-hi="2. स्थिति क्या है?">2. What is the stage?</legend><div class="wq"><label><input type="radio" name="ws" data-e="No case has been filed yet." data-h="अभी कोई मुकदमा नहीं है।"><span data-hi="अभी मुकदमा नहीं">No case yet</span></label><label><input type="radio" name="ws" data-e="I have received a notice." data-h="मुझे नोटिस मिला है।"><span data-hi="नोटिस मिला है">Notice received</span></label><label><input type="radio" name="ws" data-e="A case is pending." data-h="मुकदमा चल रहा है।"><span data-hi="मुकदमा चल रहा है">Case pending</span></label><label><input type="radio" name="ws" data-e="An order has been passed." data-h="आदेश हो चुका है।"><span data-hi="आदेश हो चुका है">Order passed</span></label></div></fieldset>
-<a class="btn wa wg" href="https://wa.me/919554931312" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="व्हाट्सऐप खोलें">Open WhatsApp</span></a>
-<p class="u"><span data-hi="गिरफ्तारी हुई हो या दो दिन के भीतर तारीख हो तो कृपया फोन करें:">If there is an arrest, or a date within two days, please call</span> <a href="tel:+919554931312">9554931312</a></p></form>
+  <svg viewBox="0 0 520 440" role="img" aria-label="A stack of five tied case files, labelled with his main fields of work">
+    <defs><g id="f">
+      <rect y="6" width="440" height="60" rx="4" fill="#efe4c8"/>
+      <path d="M8 20H432M8 28H432M8 36H432M8 44H432M8 52H432" stroke="#cdbd95" stroke-width="1.5"/>
+      <path d="M0 4a4 4 0 0 1 4-4H440a6 6 0 0 1 6 6V11H0Z" fill="var(--c)"/><rect y="57" width="446" height="11" rx="4" fill="var(--c)"/>
+      <path d="M300 0H440a6 6 0 0 1 6 6V68H300Z" fill="#0b1a33" opacity=".16"/>
+      <rect x="28" y="-1" width="15" height="70" fill="#a67c22"/><rect x="398" y="-1" width="15" height="70" fill="#856217"/>
+      <rect x="68" y="16" width="306" height="42" fill="#0b1a33" opacity=".18"/>
+    </g></defs>
+    <rect x="-900" y="402" width="2400" height="40" fill="#12284a"/><rect x="-900" y="402" width="2400" height="6" fill="#c9a24a"/>
+    <ellipse cx="282" cy="410" rx="256" ry="9" fill="#060f1f" opacity=".6"/>
+    <a href="#profile" data-go="areas" aria-label="Consumer and RERA"><g transform="translate(34 334)"><use href="#f" style="--c:#12284a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="उपभोक्ता और रेरा">Consumer and RERA</text></g></a>
+    <a href="#profile" data-go="areas" aria-label="Property and civil"><g transform="translate(54 266)"><use href="#f" style="--c:#c9a24a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="संपत्ति और दीवानी">Property and civil</text></g></a>
+    <a href="#profile" data-go="areas" aria-label="Family cases"><g transform="translate(28 198)"><use href="#f" style="--c:#2b4a7d"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="पारिवारिक मामले">Family cases</text></g></a>
+    <a href="#profile" data-go="areas" aria-label="Criminal cases"><g transform="translate(60 130)"><use href="#f" style="--c:#b48d3a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="आपराधिक मामले">Criminal cases</text></g></a>
+    <a href="#profile" data-go="areas" aria-label="High Court"><g transform="translate(40 62)"><use href="#f" style="--c:#12284a"/><rect class="slip" x="64" y="12" width="306" height="42" fill="#fff"/><text x="80" y="41" data-hi="उच्च न्यायालय">High Court</text></g></a>
+    <g fill="none" stroke="#a67c22" stroke-width="9" stroke-linecap="round"><path d="M76 60C40 22 20 40 44 54S70 60 76 60C104 20 134 34 112 52S84 60 76 60"/><path d="M76 60C66 74 58 78 50 92M76 60C90 72 94 80 98 90" stroke="#856217"/></g>
+    <g transform="rotate(-3 300 50)"><rect x="196" y="42" width="196" height="16" rx="8" fill="#12284a"/><rect x="200" y="45" width="188" height="4" rx="2" fill="#5b5f70"/><rect x="286" y="41" width="9" height="18" fill="#e0b659"/><path d="M300 39H372" stroke="#e0b659" stroke-width="4" stroke-linecap="round"/><path d="M197 44 164 50 197 56Z" fill="#e0b659"/></g>
+  </svg>
 </div></div>
 <div class="band"><div class="in" id="about"><h2 data-hi="परिचय">Profile</h2><div style="max-width:46em">
 <p data-hi="सौरभ मिश्रा को 20 वर्ष से अधिक का कार्य अनुभव है, पहले व्यवसाय जगत में और वर्ष 2007 से विधि में। वे विज्ञान स्नातक और एमबीए हैं, और वकालत में आने से पहले कुछ वर्ष एक फ्रांसीसी बहुराष्ट्रीय कंपनी में काम कर चुके हैं।">Saurabh Misra has over 20 years of professional experience, first in business and since 2007 in law. He is a science graduate with an MBA, and worked for some years in a French multinational company before he came to the Bar.</p>

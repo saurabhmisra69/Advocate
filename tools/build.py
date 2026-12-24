@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Builds the pages of saurabhmisra.in from tools/site.html.
+
+Edit tools/site.html (every page, English with the Hindi in data-hi), then run:  python3 tools/build.py
+It writes index.html, hi/, profile/, faq/ and the rest, site.css and sitemap.xml, and keeps the
+menu links in the articles right. Do not edit the built pages by hand. Articles are separate files.
+"""
+import hashlib, html, json, os, re, subprocess
+from html.parser import HTMLParser
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+S = 'https://saurabhmisra.in'
+rd = lambda f: open(f, encoding='utf8', newline='').read()
+def wr(f, t):
+    os.makedirs(os.path.dirname(f) or '.', exist_ok=True)
+    open(f, 'w', encoding='utf8', newline='').write(t)
+
+# part: (address, English title, English description, Hindi title, Hindi description)
+N, H = ' | Saurabh Misra, Advocate', ' | सौरभ मिश्रा, अधिवक्ता'
+P = {
+ 'home': ('', 'Saurabh Misra, Advocate | High Court, Lucknow Bench',
+  'Saurabh Misra, Advocate, Allahabad High Court, Lucknow Bench. Criminal, family, property and civil matters, writ petitions and written legal opinions.',
+  'सौरभ मिश्रा, अधिवक्ता | उच्च न्यायालय, लखनऊ पीठ',
+  'सौरभ मिश्रा, अधिवक्ता, इलाहाबाद उच्च न्यायालय, लखनऊ पीठ। आपराधिक, पारिवारिक, संपत्ति और दीवानी मामले, रिट याचिकाएँ और लिखित विधिक राय।'),
+ 'profile': ('profile', 'Saurabh Misra, Advocate, Lucknow: Profile and Practice',
+  'Saurabh Misra, B.Sc., MBA, LL.B., advocate at Lucknow, enrolled with the Bar Council of Uttar Pradesh in 2007. His areas of practice, courts and chambers.',
+  'सौरभ मिश्रा, अधिवक्ता, लखनऊ: परिचय और कार्यक्षेत्र',
+  'सौरभ मिश्रा, बी.एससी., एम.बी.ए., एलएल.बी., लखनऊ में अधिवक्ता। वर्ष 2007 से उत्तर प्रदेश बार काउंसिल में नामांकित। कार्यक्षेत्र, न्यायालय और चैंबर।'),
+ 'advice': ('written-legal-opinion', 'Written Legal Opinion' + N,
+  'What a signed written legal opinion contains, the subjects on which it is taken, for fresh cases and pending cases, and how to send the papers.',
+  'लिखित विधिक राय' + H,
+  'हस्ताक्षरित लिखित विधिक राय में क्या होता है, किन विषयों पर ली जाती है, नए और चल रहे मामलों में, और कागजात कैसे भेजें।'),
+ 'cases': ('strategic-litigation', 'Strategic Litigation in Six Stages' + N,
+  "The six stages of strategic litigation and the work done in each, most of it before the case is filed in the Hon'ble Court.",
+  'रणनीतिक मुकदमेबाज़ी के छह चरण' + H,
+  'रणनीतिक मुकदमेबाज़ी के छह चरण और हर चरण का काम, जिसका अधिकतर भाग मामला दायर होने से पहले पूरा होता है।'),
+ 'articles': ('articles', 'Legal Articles in English and Hindi' + N,
+  'Articles on divorce, maintenance, child custody, domestic violence, section 498A, arrest, bail and cheque bounce, in English and Hindi, with the judgments.',
+  'कानूनी लेख, हिन्दी और अंग्रेज़ी में' + H,
+  'तलाक, भरण-पोषण, बच्चों की अभिरक्षा, घरेलू हिंसा, धारा 498A, गिरफ्तारी, जमानत और चेक बाउंस पर लेख, निर्णयों सहित।'),
+ 'faq': ('faq', 'Common Legal Questions Answered' + N,
+  'Short answers to common legal questions: FIR and police, arrest and bail, divorce and maintenance, property and wills, cheque bounce, notices and court dates.',
+  'सामान्य कानूनी प्रश्न और उत्तर' + H,
+  'सामान्य कानूनी प्रश्नों के छोटे उत्तर: एफ.आई.आर. और पुलिस, गिरफ्तारी और जमानत, तलाक और भरण-पोषण, संपत्ति और वसीयत, चेक, नोटिस और तारीखें।'),
+ 'form': ('consultation-form', 'Consultation Form' + N,
+  'Form for a written legal opinion or for engaging an advocate: write the matter in brief, add your questions and send the papers on WhatsApp.',
+  'परामर्श फॉर्म' + H,
+  'लिखित विधिक राय या अधिवक्ता नियुक्त करने का फॉर्म: मामला संक्षेप में लिखें, प्रश्न जोड़ें और कागजात व्हाट्सऐप पर भेजें।'),
+ 'meeting': ('request-a-meeting', 'Request a Meeting' + N,
+  'For a person who wishes to engage Saurabh Misra as advocate: choose a date and time, at the chambers in Lucknow, by phone or by video call.',
+  'मुलाकात का समय माँगें' + H,
+  'जो व्यक्ति अपने मामले में सौरभ मिश्रा को अधिवक्ता नियुक्त करना चाहते हैं, उनके लिए: तारीख और समय चुनें; चैंबर, फोन या वीडियो कॉल।'),
+ 'contact': ('contact', 'Contact and Chambers, Lucknow' + N,
+  'Chambers of Saurabh Misra, Advocate: 30 Amir Nagar, Near Aishbagh Railway Station, Lucknow-226004. Phone and WhatsApp 9554931312, with directions.',
+  'संपर्क और चैंबर, लखनऊ' + H,
+  'सौरभ मिश्रा, अधिवक्ता का चैंबर: 30 अमीर नगर, ऐशबाग रेलवे स्टेशन के पास, लखनऊ-226004। फोन और व्हाट्सऐप 9554931312।'),
+ 'disclaimer': ('disclaimer', 'Disclaimer' + N,
+  'Disclaimer for the website of Saurabh Misra, Advocate. The website is only for information and is not an advertisement or solicitation.',
+  'अस्वीकरण' + H,
+  'सौरभ मिश्रा, अधिवक्ता की वेबसाइट का अस्वीकरण। यह वेबसाइट केवल जानकारी के लिए है, विज्ञापन या काम माँगने का माध्यम नहीं।'),
+}
+def path(p, l): a = P[p][0]; return '/' + (a + '/' if a else '') + ('hi/' if l == 'hi' else '')
+
+VOID = set('area base br col embed hr img input link meta source track wbr path rect circle ellipse use'.split())
+class Hindi(HTMLParser):
+    """Finds each element carrying data-hi and the span of its inner HTML."""
+    def __init__(s, t):
+        super().__init__(convert_charrefs=False); s.t = t; s.o = [0]
+        for m in re.finditer('\n', t): s.o.append(m.end())
+        s.st = []; s.hit = []; s.ph = []; s.feed(t); s.close()
+    def pos(s): a, b = s.getpos(); return s.o[a - 1] + b
+    def handle_starttag(s, tag, at):
+        a = s.pos(); e = a + len(s.get_starttag_text()); d = dict(at)
+        if 'data-ph' in d: s.ph.append((a, e, d['data-ph']))
+        if tag in VOID: return
+        s.st.append((tag, a, e, d.get('data-hi')))
+    def handle_startendtag(s, tag, at): pass
+    def handle_endtag(s, tag):
+        if tag in ('body', 'html'): return
+        while s.st:
+            t, a, e, hi = s.st.pop()
+            if t == tag:
+                if hi is not None: s.hit.append((a, e, s.pos(), hi))
+                return
+            assert hi is None, ('unclosed', t, hi)
+        raise AssertionError('stray </%s>' % tag)
+
+def tag_attr(t, name, val): return re.sub(r'(\s%s=")[^"]*"' % name, lambda m: m.group(1) + html.escape(val) + '"', t, count=1)
+def translate(t, l):
+    h = Hindi(t); out = []; at = 0; ev = []
+    for a, e, z, hi in h.hit: ev.append((a, e, z, hi, None))
+    for a, e, ph in h.ph: ev.append((a, e, e, None, ph))
+    for a, e, z, hi, ph in sorted(ev, key=lambda x: (x[0], -x[2])):
+        if a < at: continue            # inside a Hindi passage already put in, or same tag
+        tag = t[a:e]
+        out.append(t[at:a])
+        if l == 'hi' and ph is not None: tag = tag_attr(tag, 'placeholder', ph)
+        out.append(tag); at = e
+        if l == 'hi' and hi is not None: out.append(hi); at = z
+    out.append(t[at:]); t = ''.join(out)
+    parts = re.split(r'(<script.*?</script>)', t, flags=re.S)
+    return ''.join(x if x.startswith('<script') else re.sub(r'\sdata-(?:hi|ph)="[^"]*"', '', x) for x in parts)
+def links(t, l):
+    def f(m):
+        p, _, a = m.group(1).partition('~')
+        return 'href="%s%s"' % (path(p, l), '#' + a if a else '') if p in P else m.group(0)
+    t = re.sub(r'href="#([a-z~]+)"(?!\s+style="--c)', f, t)
+    t = re.sub(r'src="(?!/|https?:|data:)([^"]+)"', r'src="/\1"', t)
+    if l == 'hi': t = re.sub(r'(<a class="al" href="/articles/[a-z0-9-]+/)"', r'\1hi/"', t)
+    return t
+
+src = rd('tools/site.html')
+css = '\n'.join(re.findall(r'<style>(.*?)</style>', src, re.S)); wr('site.css', css)
+ver = hashlib.sha1(css.encode()).hexdigest()[:8]
+body = re.sub(r'<style>.*?</style>\n?', '', src[src.index('<body>') + 6:], flags=re.S)
+m0 = body.index('<main>') + 6; m1 = body.index('</main>')
+top, mid, end = body[:m0], body[m0:m1], body[m1:]
+cuts = [m.start() for m in re.finditer(r'<section class="page" data-p="', mid)] + [len(mid)]
+part = {re.match(r'<section class="page" data-p="(\w+)"', mid[a:]).group(1): mid[a:b] for a, b in zip(cuts, cuts[1:])}
+assert list(sorted(part)) == list(sorted(P)), set(part) ^ set(P)
+
+person = {"@type": "Person", "@id": S + "/#saurabh-misra", "name": "Saurabh Misra", "alternateName": "सौरभ मिश्रा", "url": S + "/profile/"}
+graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S).group(1))['@graph']
+MAP = 'https://maps.google.com/maps?cid=5368218240433949358'
+for g in graph:
+    if g['@type'] == 'Person': g.update(url=S + '/profile/', hasCredential={"@type": "EducationalOccupationalCredential", "name": "B.Sc., MBA, LL.B."}); full = g
+    if g['@type'] == 'LegalService': g.update(hasMap=MAP, sameAs=[MAP]); firm = g
+KIND = {'profile': 'ProfilePage', 'contact': 'ContactPage', 'articles': 'CollectionPage'}
+OLD = json.dumps({p: P[p][0] for p in P if p != 'home'})
+
+for p, (a, te, de, th, dh) in P.items():
+    for l in ('en', 'hi'):
+        u, t, d = S + path(p, l), (te, th)[l == 'hi'], (de, dh)[l == 'hi']
+        e = lambda x: html.escape(x)
+        if p == 'home': g = graph if l == 'en' else graph + [{"@type": "WebPage", "url": u, "name": t, "inLanguage": "hi"}]
+        else:
+            w = {"@type": KIND.get(p, 'WebPage'), "@id": u, "url": u, "name": t, "description": d, "inLanguage": l, "isPartOf": {"@id": S + "/#website"}}
+            w['mainEntity' if p in ('profile', 'contact') else 'about'] = {"@id": person['@id'] if p != 'contact' else firm['@id']}
+            g = [w] + ([full, firm] if p in ('profile', 'contact') else [person]) + [{"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": ('Saurabh Misra, Advocate', 'सौरभ मिश्रा, अधिवक्ता')[l == 'hi'], "item": S + path('home', l)},
+                {"@type": "ListItem", "position": 2, "name": t.split(' | ')[0], "item": u}]}]
+        head = f'''<!DOCTYPE html>
+<html lang="{l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(t)}</title>
+<meta name="description" content="{e(d)}">
+<link rel="canonical" href="{u}"><link rel="alternate" hreflang="en" href="{S}{path(p, 'en')}"><link rel="alternate" hreflang="hi" href="{S}{path(p, 'hi')}"><link rel="alternate" hreflang="x-default" href="{S}{path(p, 'en')}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Saurabh Misra, Advocate"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{S}/share/home.jpg"><meta property="og:image:width" content="1018"><meta property="og:image:height" content="534"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)}</script>
+'''
+        if p == 'home' and l == 'en':   # old addresses such as /#form, and readers who chose Hindi
+            head += '<script>{const o=' + OLD + ',h=location.hash.slice(1);let l="";try{l=localStorage.getItem("lang")==="hi"?"hi/":""}catch(e){}if(o[h])location.replace("/"+o[h]+"/"+l);else if(l&&(!h||h==="home"))location.replace("/hi/")}</script>\n'
+        head += f'''<link rel="icon" href="/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css?v={ver}">
+</head>
+<body data-at="{p}">'''
+        lg = ''.join(f'<a href="{path(p, x)}" lang="{x}" data-l="{x}"{" aria-current=" + chr(34) + "page" + chr(34) if x == l else ""}>{n}</a>' for x, n in (('en', 'English'), ('hi', 'हिन्दी')))
+        b = translate(top.replace('{{LANG}}', lg) + part[p] + end, l)
+        cur = 'contact' if p == 'meeting' else p
+        cut = b.index('</header>')
+        b = re.sub(r'(<a (?:class="btn" )?href="#%s")(?=>)' % cur, r'\1 aria-current="page"', b[:cut]) + b[cut:]
+        wr(path(p, l)[1:] + 'index.html', head + links(b, l))
+
+# The menu and trail in the articles.
+slugs = [x for x in re.findall(r'/articles/([a-z0-9-]+)/</loc>', rd('sitemap.xml')) if x != 'hi']
+slugs += [x for x in sorted(os.listdir('articles')) if x != 'hi' and os.path.isdir('articles/' + x) and x not in slugs]
+for s in slugs:
+    for l in ('en', 'hi'):
+        f = f'articles/{s}/{"hi/" if l == "hi" else ""}index.html'; t = rd(f)
+        t = re.sub(r'href="/#([a-z]+)"', lambda m: f'href="{path(m.group(1), l)}"', t)
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', t, re.S); j = json.loads(m.group(1)); a = j['@graph'][0]
+        a['author'] = a['publisher'] = person
+        j['@graph'][1]['itemListElement'] = [{"@type": "ListItem", "position": i + 1, "name": n, "item": S + x} for i, (n, x) in enumerate((
+            (('Saurabh Misra, Advocate', 'सौरभ मिश्रा, अधिवक्ता')[l == 'hi'], path('home', l)), (('Articles', 'लेख')[l == 'hi'], path('articles', l)), (a['headline'], '/' + f[:-10])))]
+        wr(f, t[:m.start(1)] + json.dumps(j, ensure_ascii=False) + t[m.end(1):])
+
+old = dict(re.findall(r'<loc>([^<]+)</loc><lastmod>([^<]+)</lastmod>', rd('sitemap.xml')))
+day = subprocess.run(['date', '+%F'], capture_output=True, text=True, env={**os.environ, 'TZ': 'Asia/Kolkata'}).stdout.strip()
+out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+def changed(f): return bool(subprocess.run(['git', 'status', '--porcelain', '--', f], capture_output=True, text=True).stdout.strip())
+for en in [path(p, 'en') for p in P] + [f'/articles/{s}/' for s in slugs]:
+    hi = en + 'hi/'; alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{S}{x}"/>' for l, x in (('en', en), ('hi', hi), ('x-default', en)))
+    for x in (en, hi): out.append(f'<url><loc>{S}{x}</loc><lastmod>{day if changed(x[1:] + "index.html") else old.get(S + x, day)}</lastmod>{alt}</url>')
+wr('sitemap.xml', '\n'.join(out + ['</urlset>', '']))
+wr('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /tools/\nSitemap: {S}/sitemap.xml\n')
+print('built', len(P) * 2, 'pages,', len(slugs) * 2, 'articles')

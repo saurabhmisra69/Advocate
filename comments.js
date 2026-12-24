@@ -36,7 +36,7 @@
     };
   }
 
-  // Home page: approved comments, below the reviews button.
+  // Home page: approved comments, below the article cards.
   const home = $('rc');
   if (home) {
     let all = [];
@@ -49,6 +49,6 @@
       home.hidden = !l.children.length;
     };
     const go = () => load().then(a => { all = a; draw(); new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] }); });
-    if (window.IntersectionObserver) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '600px' }); o.observe($('rv')); } else go();
+    if (window.IntersectionObserver) { const o = new IntersectionObserver(e => { if (e[0].isIntersecting) { o.disconnect(); go(); } }, { rootMargin: '600px' }); o.observe(document.querySelector('.cards')); } else go();
   }
 })();

@@ -18,9 +18,9 @@ def wr(f, t):
 N, H = ' | Saurabh Misra, Advocate', ' | सौरभ मिश्रा, अधिवक्ता'
 P = {
  'home': ('', 'Saurabh Misra, Advocate | High Court, Lucknow Bench',
-  'Saurabh Misra, Advocate, Allahabad High Court, Lucknow Bench. Criminal, family, property and civil matters, writ petitions and written legal opinions.',
+  'Saurabh Misra, Advocate in Lucknow, High Court (Lucknow Bench) and district courts. Criminal, family, property and civil matters, and written legal opinions.',
   'सौरभ मिश्रा, अधिवक्ता | उच्च न्यायालय, लखनऊ पीठ',
-  'सौरभ मिश्रा, अधिवक्ता, इलाहाबाद उच्च न्यायालय, लखनऊ पीठ। आपराधिक, पारिवारिक, संपत्ति और दीवानी मामले, रिट याचिकाएँ और लिखित विधिक राय।'),
+  'सौरभ मिश्रा, लखनऊ में अधिवक्ता, उच्च न्यायालय (लखनऊ पीठ) और जिला न्यायालय। आपराधिक, पारिवारिक, संपत्ति और दीवानी मामले, और लिखित विधिक राय।'),
  'profile': ('profile', 'Saurabh Misra, Advocate, Lucknow: Profile and Practice',
   'Saurabh Misra, B.Sc., MBA, LL.B., advocate at Lucknow, enrolled with the Bar Council of Uttar Pradesh in 2007. His areas of practice, courts and chambers.',
   'सौरभ मिश्रा, अधिवक्ता, लखनऊ: परिचय और कार्यक्षेत्र',
@@ -29,6 +29,10 @@ P = {
   'Signed written legal opinion by an advocate at Lucknow, on fresh matters and on property, civil, criminal and family cases already pending in court.',
   'लिखित विधिक राय, लखनऊ' + H,
   'लखनऊ में अधिवक्ता द्वारा हस्ताक्षरित लिखित विधिक राय: नए मामलों में और न्यायालय में चल रहे संपत्ति, दीवानी, आपराधिक और पारिवारिक मुकदमों में।'),
+ 'family': ('family-law', 'Family Law: Divorce, Custody, 498A, Lucknow' + N,
+  'Family law practice of Saurabh Misra, Advocate, Lucknow: divorce, maintenance, child custody, domestic violence and 498A cases, and the court each goes to.',
+  'पारिवारिक मामले: तलाक, अभिरक्षा, 498A, लखनऊ' + H,
+  'सौरभ मिश्रा, अधिवक्ता, लखनऊ: तलाक, भरण-पोषण, बच्चों की अभिरक्षा, घरेलू हिंसा और 498A के मामले, और कौन-सा मामला किस न्यायालय में जाता है।'),
  'cases': ('strategic-litigation', 'Strategic Litigation in Six Stages' + N,
   "The six stages of strategic litigation and the work done in each, most of it before the case is filed in the Hon'ble Court.",
   'रणनीतिक मुकदमेबाज़ी के छह चरण' + H,

@@ -346,6 +346,29 @@ let got=0;const L=()=>{if(got||location.hash!=='#articles')return;got=1;fetch(G+
 </form></div></div>
 </section>
 
+<section class="page" data-p="meeting">
+<style>.cal{max-width:440px;border:1px solid var(--edge);border-radius:4px;background:#ffffff;padding:12px clamp(8px,2.5vw,16px) 14px}.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.cal .ch b{font-size:20px}.cal .ch button{width:46px;height:46px;border:1px solid #8d7a45;border-radius:4px;background:#ffffff;color:var(--ink);font:700 24px/1 Carlito,Calibri,sans-serif;cursor:pointer}.cal .ch button:disabled{opacity:.35;cursor:default}
+.cal .cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.cal .cg span{font-size:15px;color:var(--soft);padding:4px 0}.cal .cg button{height:44px;padding:0;border:1px solid #8d7a45;border-radius:4px;background:#ffffff;color:var(--ink);font:700 17px Carlito,Calibri,sans-serif;cursor:pointer}.cal .cg button:disabled{border-color:transparent;background:none;color:#6d7488;font-weight:400;cursor:default}.cal .cg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--on)}
+.ms{margin:0;padding:14px 18px;border-left:5px solid var(--edge);background:var(--tint)}.ms[hidden]{display:none}.ms b{display:block;font-size:20px}body[data-at=meeting] #fl{display:none}</style>
+<div class="band"><div class="in"><h1 data-hi="मुलाकात का समय माँगें">Request a meeting</h1>
+<p style="font-size:19px;max-width:44em;margin-bottom:0" data-hi="यह उस व्यक्ति के लिए है जो सौरभ मिश्रा को अपने मामले में अधिवक्ता नियुक्त करना चाहता है। अपनी सुविधा की तारीख और समय चुनें। मुलाकात तभी तय मानी जाएगी जब व्हाट्सऐप पर इसकी पुष्टि हो जाए।">This is for a person who wishes to engage Saurabh Misra as advocate in his or her case. Choose a date and time that suit you. The meeting is fixed only when it is confirmed on WhatsApp.</p>
+<form class="cf" id="mf" novalidate>
+<fieldset><legend><span data-hi="तारीख">Date</span><b class="rq" aria-hidden="true"> *</b></legend><div class="cal"><div class="ch"><button type="button" id="m-pv">&lsaquo;</button><b id="m-mo" aria-live="polite"></b><button type="button" id="m-nx">&rsaquo;</button></div><div class="cg" id="m-g"></div></div></fieldset>
+<fieldset id="m-tf" hidden><legend><span data-hi="समय">Time</span><b class="rq" aria-hidden="true"> *</b></legend><div class="chips" id="m-t"></div></fieldset>
+<fieldset><legend><span data-hi="मुलाकात कैसे होगी?">How will the meeting take place?</span><b class="rq" aria-hidden="true"> *</b></legend><div class="chips"><label><input type="radio" name="mh"><span data-hi="चैंबर में">At the chambers</span></label><label><input type="radio" name="mh"><span data-hi="फोन पर">Phone call</span></label><label><input type="radio" name="mh"><span data-hi="वीडियो कॉल पर">Video call</span></label></div><p id="m-ad" style="margin:12px 0 0" hidden data-hi="30 अमीर नगर, ऐशबाग रेलवे स्टेशन के पास, लखनऊ-226004">30 Amir Nagar, Near Aishbagh Railway Station, Lucknow-226004</p></fieldset>
+<div class="pair"><p class="f"><label for="m-name"><span data-hi="नाम">Name</span><b class="rq" aria-hidden="true"> *</b></label><input id="m-name" type="text" maxlength="90" autocomplete="name" required></p><p class="f"><label for="m-city"><span data-hi="शहर">City</span></label><input id="m-city" type="text" maxlength="90" autocomplete="address-level2"></p></div>
+<fieldset><legend><span data-hi="मामले का प्रकार">Type of matter</span></legend><div class="chips"><label><input type="radio" name="mt"><span data-hi="आपराधिक और जमानत">Criminal and bail</span></label><label><input type="radio" name="mt"><span data-hi="पारिवारिक">Family</span></label><label><input type="radio" name="mt"><span data-hi="संपत्ति और उत्तराधिकार">Property and succession</span></label><label><input type="radio" name="mt"><span data-hi="चेक और धन">Cheque and money</span></label><label><input type="radio" name="mt"><span data-hi="उपभोक्ता और रेरा">Consumer and RERA</span></label><label><input type="radio" name="mt"><span data-hi="अन्य">Other</span></label></div></fieldset>
+<p class="f"><label for="m-other"><span data-hi="दूसरे पक्ष का नाम">Name of the other side</span></label><input id="m-other" type="text" maxlength="90"></p>
+<p class="ms" id="m-s" role="status" hidden><span data-hi="आपने चुना है">You have chosen</span><b id="m-st"></b></p>
+<p class="er" id="m-er" role="alert"></p>
+<div><button class="btn wa send" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="अनुरोध व्हाट्सऐप पर भेजें">Send the request on WhatsApp</span></button></div>
+<ul class="nb"><li data-hi="न्यायालय के काम के कारण समय बदल सकता है। ऐसा होने पर दूसरा समय बताया जाएगा।">The time may change because of work in court. If so, another time will be suggested.</li>
+<li data-hi="यह मुलाकात मामला समझने और अधिवक्ता नियुक्त करने के लिए है। इसमें विधिक राय नहीं दी जाती। राय केवल &lt;a href=&quot;#advice&quot;&gt;लिखित रूप में&lt;/a&gt; दी जाती है।">The meeting is for understanding the matter and settling the engagement. It is not a legal opinion, which is given only <a href="#advice">in writing</a>.</li>
+<li data-hi="अनुरोध भेजने से अधिवक्ता और मुवक्किल का संबंध नहीं बनता। तब तक अपनी तारीखों का ध्यान स्वयं रखें।">Sending this request does not create an advocate and client relationship. Until an engagement is confirmed in writing, please keep track of your own dates.</li>
+<li data-hi="गिरफ्तारी हुई हो या दो दिन के भीतर तारीख हो तो कृपया &lt;a href=&quot;tel:+919554931312&quot;&gt;9554931312&lt;/a&gt; पर फोन करें।">If there is an arrest, or a date within two days, please call <a href="tel:+919554931312">9554931312</a>.</li></ul>
+</form></div></div>
+</section>
+
 <section class="page" data-p="contact">
 <style>.con{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:clamp(20px,4vw,48px)}.con p{font-size:21px;line-height:1.45;overflow-wrap:anywhere}.con h2{font-size:18px;color:var(--hd);margin-bottom:6px}.deep{background:var(--navy);color:var(--on);min-height:44vh}</style>
 <div class="band deep"><div class="in"><h1 data-hi="संपर्क">Contact</h1><div class="con">
@@ -358,6 +381,9 @@ let got=0;const L=()=>{if(got||location.hash!=='#articles')return;got=1;fetch(G+
 <fieldset><legend data-hi="2. स्थिति क्या है?">2. What is the stage?</legend><div class="wq"><label><input type="radio" name="ws" data-e="No case has been filed yet." data-h="अभी कोई मुकदमा नहीं है।"><span data-hi="अभी मुकदमा नहीं">No case yet</span></label><label><input type="radio" name="ws" data-e="I have received a notice." data-h="मुझे नोटिस मिला है।"><span data-hi="नोटिस मिला है">Notice received</span></label><label><input type="radio" name="ws" data-e="A case is pending." data-h="मुकदमा चल रहा है।"><span data-hi="मुकदमा चल रहा है">Case pending</span></label><label><input type="radio" name="ws" data-e="An order has been passed." data-h="आदेश हो चुका है।"><span data-hi="आदेश हो चुका है">Order passed</span></label></div></fieldset>
 <a class="btn wa wg" href="https://wa.me/919554931312" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="currentColor"/></svg><span data-hi="व्हाट्सऐप खोलें">Open WhatsApp</span></a>
 <p class="u"><span data-hi="गिरफ्तारी हुई हो या दो दिन के भीतर तारीख हो तो कृपया फोन करें:">If there is an arrest, or a date within two days, please call</span> <a href="tel:+919554931312">9554931312</a></p></form></div>
+<div class="adv"><h2 data-hi="मुलाकात का समय माँगें">Request a meeting</h2>
+<p data-hi="यदि आप अपने मामले में अधिवक्ता नियुक्त करना चाहते हैं तो कैलेंडर से तारीख और समय चुनें। मुलाकात चैंबर में, फोन पर या वीडियो कॉल पर हो सकती है।">If you wish to engage an advocate in your case, choose a date and time from the calendar. The meeting can be at the chambers, by phone or by video call.</p>
+<div class="acts" style="margin-bottom:0"><a class="btn" href="#meeting" data-hi="तारीख चुनें">Choose a date</a></div></div>
 <div class="adv"><h2 data-hi="लिखित विधिक राय">Written legal opinion</h2>
 <p data-hi="हस्ताक्षरित लिखित राय नए मामलों में और चल रहे मुकदमों में दी जाती है। कागजात चैंबर में दिए जा सकते हैं या व्हाट्सऐप पर भेजे जा सकते हैं।">A signed written opinion is given on fresh cases and on pending cases. The papers can be given at the chambers or sent on WhatsApp.</p>
 <div class="acts"><a class="btn" href="#form" data-hi="परामर्श फॉर्म भरें">Fill the consultation form</a></div>
@@ -405,7 +431,7 @@ const op=document.querySelector('form.op');if(op&&window.IntersectionObserver)ne
 const $=i=>document.getElementById(i),pages=[...document.querySelectorAll('.page')];
 const show=()=>{let h=location.hash.slice(1);if(!pages.some(p=>p.dataset.p===h))h='home';
   pages.forEach(p=>p.hidden=p.dataset.p!==h);document.body.dataset.at=h;
-  const n=h;
+  const n=h==='meeting'?'contact':h;
   document.querySelectorAll('nav a,.key a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   scrollTo(0,0)};
 addEventListener('hashchange',show);show();
@@ -448,6 +474,30 @@ msg=L('Hello Sir, this is my consultation form.','नमस्ते, यह म
 const u='https://wa.me/919554931312?text='+encodeURIComponent(msg);$('c-lg').hidden=u.length<4000;open(u,'_blank','noopener');
 if(files.length){let ok=false;try{ok=!!(navigator.canShare&&navigator.canShare({files:parts[0]}))}catch(x){}$('c-sh').hidden=!ok;$('c-hw').hidden=ok;$('c-nx').hidden=false;$('c-nx').focus()}};
 $('c-go').onclick=async()=>{try{await navigator.share({files:parts[at0]});if(at0<parts.length-1)at0++;else{at0=0;$('c-dn').hidden=parts.length<2}mark()}catch(x){if(x.name!=='AbortError'){$('c-sh').hidden=true;$('c-hw').hidden=false}}}}
+{const f=$('mf'),hi=()=>document.documentElement.lang==='hi',L=(e,h)=>hi()?h:e,D=864e5,
+M=['January February March April May June July August September October November December','जनवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर अक्टूबर नवंबर दिसंबर'].map(x=>x.split(' ')),
+W=['Sunday Monday Tuesday Wednesday Thursday Friday Saturday','रविवार सोमवार मंगलवार बुधवार गुरुवार शुक्रवार शनिवार'].map(x=>x.split(' ')),S=['Sun Mon Tue Wed Thu Fri Sat','रवि सोम मंगल बुध गुरु शुक्र शनि'].map(x=>x.split(' ')),
+T={5:['5 PM','शाम 5 बजे'],6:['6 PM','शाम 6 बजे'],7:['7 PM','शाम 7 बजे'],11:['11 AM','सुबह 11 बजे'],12:['12 noon','दोपहर 12 बजे'],1:['1 PM','दोपहर 1 बजे']},
+/* hours offered */ WEEKDAY=[5,6,7],WEEKEND=[11,12,1],
+t0=Math.floor((Date.now()+198e5)/D)*D,min=t0+D,max=t0+60*D; /* Indian date; from tomorrow, for sixty days */
+let day=0,hr=0,y=new Date(min).getUTCFullYear(),m=new Date(min).getUTCMonth();
+const full=d=>{const x=new Date(d);return W[+hi()][x.getUTCDay()]+', '+x.getUTCDate()+' '+M[+hi()][x.getUTCMonth()]+' '+x.getUTCFullYear()},
+how=()=>{const x=f.querySelector('[name=mh]:checked');return x?x.nextElementSibling.textContent:''},
+sum=()=>{$('m-s').hidden=!(day&&hr);$('m-st').textContent=day&&hr?full(day)+', '+T[hr][+hi()]+(how()?' ('+how()+')':''):''},
+times=()=>{$('m-tf').hidden=!day;$('m-t').innerHTML='';if(!day)return;const w=new Date(day).getUTCDay(),a=w%6?WEEKDAY:WEEKEND;if(!a.includes(hr))hr=0;
+a.forEach(x=>{const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');i.type='radio';i.name='mi';i.checked=x===hr;i.onchange=()=>{hr=x;sum()};s.textContent=T[x][+hi()];l.append(i,s);$('m-t').append(l)})},
+draw=()=>{const a=Date.UTC(y,m,1),z=Date.UTC(y,m+1,1),g=$('m-g');$('m-mo').textContent=M[+hi()][m]+' '+y;$('m-pv').disabled=a<=min;$('m-nx').disabled=z>max;$('m-pv').setAttribute('aria-label',L('Previous month','पिछला महीना'));$('m-nx').setAttribute('aria-label',L('Next month','अगला महीना'));g.innerHTML='';
+S[+hi()].forEach(x=>{const c=document.createElement('span');c.textContent=x;c.setAttribute('aria-hidden','true');g.append(c)});
+for(let d=a;d<z;d+=D){const b=document.createElement('button');b.type='button';b.textContent=new Date(d).getUTCDate();b.setAttribute('aria-label',full(d));b.disabled=d<min||d>max;b.setAttribute('aria-pressed',d===day);if(d===a)b.style.gridColumnStart=new Date(d).getUTCDay()+1;
+b.onclick=()=>{day=d;g.querySelectorAll('[aria-pressed=true]').forEach(x=>x.setAttribute('aria-pressed',false));b.setAttribute('aria-pressed',true);times();sum()};g.append(b)}},
+mv=n=>{const x=new Date(Date.UTC(y,m+n,1));y=x.getUTCFullYear();m=x.getUTCMonth();draw()},all=()=>{draw();times();sum()};
+$('m-pv').onclick=()=>mv(-1);$('m-nx').onclick=()=>mv(1);all();new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+f.addEventListener('change',e=>{if(e.target.name==='mh'){$('m-ad').hidden=!f.querySelector('[name=mh]').checked;sum()}});
+f.onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();let bad='',at;
+if(!day){bad=L('Please choose a date.','कृपया तारीख चुनें।');at=$('m-g').querySelector('button:enabled')||$('m-nx')}else if(!hr){bad=L('Please choose a time.','कृपया समय चुनें।');at=$('m-t').querySelector('input')}else if(!how()){bad=L('Please choose how the meeting will take place.','कृपया चुनें कि मुलाकात कैसे होगी।');at=f.querySelector('[name=mh]')}else if(!v('m-name')){bad=L('Please write your name.','कृपया अपना नाम लिखें।');at=$('m-name')}
+$('m-er').textContent=bad;if(at){at.focus();return}
+const t=f.querySelector('[name=mt]:checked');
+open('https://wa.me/919554931312?text='+encodeURIComponent(L('Hello Sir, I request a meeting to engage you in my case.','नमस्ते, मैं अपने मामले में आपको अधिवक्ता नियुक्त करने के लिए मुलाकात चाहता/चाहती हूँ।')+'\n\n'+[[L('Date','तारीख'),full(day)],[L('Time','समय'),T[hr][+hi()]],[L('Meeting','मुलाकात'),how()],[L('Name','नाम'),v('m-name')],[L('City','शहर'),v('m-city')],[L('Type of matter','मामले का प्रकार'),t?t.nextElementSibling.textContent:''],[L('Other side','दूसरा पक्ष'),v('m-other')]].filter(x=>x[1]).map(x=>'*'+x[0]+':* '+x[1]).join('\n')+'\n\n'+L('Please confirm whether this time is suitable.','कृपया बताएँ कि यह समय ठीक रहेगा या नहीं।')),'_blank','noopener')}}
 }</script>
 <script defer src="/visits.js"></script>
 </body>

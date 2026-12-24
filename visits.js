@@ -38,7 +38,7 @@
   if (document.getElementById('cf')) {
     const open0 = window.open;
     window.open = function (u) {
-      if (String(u).startsWith('https://wa.me/')) event('consultation form sent');
+      if (String(u).startsWith('https://wa.me/')) event(location.hash === '#meeting' ? 'meeting requested' : 'consultation form sent');
       return open0.apply(window, arguments);
     };
   }

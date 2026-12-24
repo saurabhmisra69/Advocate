@@ -25,10 +25,10 @@ P = {
   'Saurabh Misra, B.Sc., MBA, LL.B., advocate at Lucknow, enrolled with the Bar Council of Uttar Pradesh in 2007. His areas of practice, courts and chambers.',
   'सौरभ मिश्रा, अधिवक्ता, लखनऊ: परिचय और कार्यक्षेत्र',
   'सौरभ मिश्रा, बी.एससी., एम.बी.ए., एलएल.बी., लखनऊ में अधिवक्ता। वर्ष 2007 से उत्तर प्रदेश बार काउंसिल में नामांकित। कार्यक्षेत्र, न्यायालय और चैंबर।'),
- 'advice': ('written-legal-opinion', 'Written Legal Opinion' + N,
-  'What a signed written legal opinion contains, the subjects on which it is taken, for fresh cases and pending cases, and how to send the papers.',
-  'लिखित विधिक राय' + H,
-  'हस्ताक्षरित लिखित विधिक राय में क्या होता है, किन विषयों पर ली जाती है, नए और चल रहे मामलों में, और कागजात कैसे भेजें।'),
+ 'advice': ('written-legal-opinion', 'Written Legal Opinion, Lucknow' + N,
+  'Signed written legal opinion by an advocate at Lucknow, on fresh matters and on property, civil, criminal and family cases already pending in court.',
+  'लिखित विधिक राय, लखनऊ' + H,
+  'लखनऊ में अधिवक्ता द्वारा हस्ताक्षरित लिखित विधिक राय: नए मामलों में और न्यायालय में चल रहे संपत्ति, दीवानी, आपराधिक और पारिवारिक मुकदमों में।'),
  'cases': ('strategic-litigation', 'Strategic Litigation in Six Stages' + N,
   "The six stages of strategic litigation and the work done in each, most of it before the case is filed in the Hon'ble Court.",
   'रणनीतिक मुकदमेबाज़ी के छह चरण' + H,
@@ -138,6 +138,7 @@ for p, (a, te, de, th, dh) in P.items():
             g = [w] + ([full, firm] if p in ('profile', 'contact') else [person]) + [{"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": ('Saurabh Misra, Advocate', 'सौरभ मिश्रा, अधिवक्ता')[l == 'hi'], "item": S + path('home', l)},
                 {"@type": "ListItem", "position": 2, "name": t.split(' | ')[0], "item": u}]}]
+            if p == 'advice': g.append({"@type": "Service", "name": t.split(' | ')[0], "serviceType": ('Written legal opinion', 'लिखित विधिक राय')[l == 'hi'], "description": d, "url": u, "areaServed": {"@type": "City", "name": "Lucknow"}, "provider": {k: firm[k] for k in ('@type', '@id', 'name', 'url', 'telephone', 'address')}})
         head = f'''<!DOCTYPE html>
 <html lang="{l}">
 <head>

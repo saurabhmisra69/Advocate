@@ -37,7 +37,7 @@ def block(name, l, page=False):
            + date('order', t('Date of the order', 'आदेश की तारीख'))
            + date('upto', t('Calculate up to', 'किस तारीख तक का हिसाब'), t('If left blank, up to today.', 'खाली छोड़ने पर आज तक।'))
            + amt('paid', t('Paid so far under this order', 'इस आदेश में अब तक मिला'))
-           + amt('other', t('Received for the same months under another order', 'इन्हीं महीनों के लिए किसी दूसरे आदेश में मिला'), t('This is adjusted. Tell the court about every such order.', 'यह राशि समायोजित होती है। ऐसा हर आदेश न्यायालय को बताएँ।'))
+           + amt('other', t('Received for the same months under another order', 'इन्हीं महीनों के लिए किसी दूसरे आदेश में मिला'), t('The calculator takes this off. Tell the Hon\'ble Court about every such order.', 'कैलकुलेटर यह राशि घटा देता है। ऐसा हर आदेश माननीय न्यायालय को बताएँ।'))
            + amt('vol', t('Sent on his own, before any order', 'किसी आदेश से पहले अपनी ओर से भेजा'), t('For the same months. It is shown separately.', 'इन्हीं महीनों के लिए। इसे अलग दिखाया जाएगा।')) + out('end'))
         n = safe + t('The figures are for guidance and are not legal advice. If the monthly amount was changed later, work out each period separately.', 'ये आँकड़े केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं। यदि बाद में मासिक राशि बदली गई हो, तो हर अवधि का हिसाब अलग करें।')
     elif name == 'shares':

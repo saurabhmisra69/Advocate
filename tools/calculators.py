@@ -106,8 +106,8 @@ def block(name, l, page=False):
            + '<div data-p="copy">' + date('ap', t('Certified copy applied for on (if applied)', 'प्रमाणित प्रति (नकल) का आवेदन कब दिया (यदि दिया हो)')) + date('rd', t('Copy ready on', 'नकल कब तैयार हुई'), t('Both dates are on the back or the last page of the copy.', 'दोनों तारीखें नकल के पीछे या अंतिम पृष्ठ पर लिखी होती हैं।')) + '</div>' + out('end'))
         n = [t('Do not leave it for the last day. Court holidays are not taken into account here, except Sundays.', 'इसे अंतिम दिन के लिए न छोड़ें। रविवार को छोड़कर न्यायालय की छुट्टियाँ यहाँ नहीं देखी गई हैं।'),
              safe + t('The dates are for guidance and are not legal advice. Some special laws have their own periods. Have the date checked against the order and the certified copy.', 'ये तारीखें केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं। कुछ विशेष कानूनों में अलग अवधि है। तारीख को आदेश और प्रमाणित प्रति से जँचवा लें।')]
-    here = name in ('appeal', 'consumer', 'reply', 'interest')
+    here = page   # on its own page the heading is an h2 and the link to all the calculators is at the top
     more = '' if here else f'<p class="cdn"><a href="/legal-calculators/{"hi/" if l == "hi" else ""}">{t("All legal calculators", "सभी कानूनी कैलकुलेटर")}</a></p>'
     n = ''.join(f'<p class="cdn">{x}</p>' for x in ([n] if isinstance(n, str) else n))
     tag = 'h2' if here else 'h3'
-    return f'{"" if here and name != "appeal" else CSS}<section class="cdc cqc" id="{aid}" data-c="{name}" hidden aria-labelledby="{pre}-t"><{tag} id="{pre}-t">{h}</{tag}><p>{p}</p>{b}<button type="button" class="cqr">{t("Clear", "साफ़ करें")}</button>{n}{more}</section>'
+    return f'{CSS}<section class="cdc cqc" id="{aid}" data-c="{name}" hidden aria-labelledby="{pre}-t"><{tag} id="{pre}-t">{h}</{tag}><p>{p}</p>{b}<button type="button" class="cqr">{t("Clear", "साफ़ करें")}</button>{n}{more}</section>'

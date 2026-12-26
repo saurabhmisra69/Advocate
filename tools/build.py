@@ -9,7 +9,7 @@ import hashlib, html, json, os, re, subprocess, sys
 from html.parser import HTMLParser
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 sys.path.insert(0, 'tools'); sys.dont_write_bytecode = True
-import calculators
+import calculators, subpages
 S = 'https://saurabhmisra.in'
 rd = lambda f: open(f, encoding='utf8', newline='').read()
 def wr(f, t):
@@ -110,8 +110,12 @@ P = {
 }
 # The calculator boxes come from tools/calculators.py. The scripts carry a version, so that a change reaches every reader.
 cver = {f: hashlib.sha1(rd(f).encode()).hexdigest()[:8] for f in ('calc.js', 'ipc-bns.js')}
-def boxes(t, l):
-    t = re.sub(r'<!--calc:([a-z]+)-->.*?<!--/calc-->', lambda m: f'<!--calc:{m.group(1)}-->{calculators.block(m.group(1), l)}<!--/calc-->', t, flags=re.S)
+ART_BOX = {'cheque': 'cheque-bounce-section-138', 'bail': 'bail-kinds-and-procedure'}
+def art_box(n, l):   # the cheque bounce and default bail boxes are written in their articles
+    b = re.search(r'<style>\.cdc.*?</style>\s*<section class="cdc.*?</section>', rd(f'articles/{ART_BOX[n]}/{"hi/" if l == "hi" else ""}index.html'), re.S).group(0)
+    return re.sub(r'(</?)h3\b', r'\1h2', b)
+def boxes(t, l, own=False):
+    t = re.sub(r'<!--calc:([a-z]+)-->.*?<!--/calc-->', lambda m: f'<!--calc:{m.group(1)}-->{art_box(m.group(1), l) if m.group(1) in ART_BOX else calculators.block(m.group(1), l, own)}<!--/calc-->', t, flags=re.S)
     return re.sub(r'src="/(calc|ipc-bns)\.js(?:\?v=\w+)?"', lambda m: f'src="/{m.group(1)}.js?v={cver[m.group(1) + ".js"]}"', t)
 def path(p, l): a = P[p][0]; return '/' + (a + '/' if a else '') + ('hi/' if l == 'hi' else '')
 
@@ -160,7 +164,7 @@ def links(t, l):
         return 'href="%s%s"' % (path(p, l), '#' + a if a else '') if p in P else m.group(0)
     t = re.sub(r'href="#([a-z~]+)"(?!\s+style="--c)', f, t)
     t = re.sub(r'src="(?!/|https?:|data:)([^"]+)"', r'src="/\1"', t)
-    if l == 'hi': t = re.sub(r'(<a class="al" href="/articles/[a-z0-9-]+/)(#[a-z]+)?"', lambda m: m.group(1) + 'hi/' + (m.group(2) or '') + '"', t)
+    if l == 'hi': t = re.sub(r'(<a class="al" href="/(?:articles|faq|legal-calculators)/(?:(?!hi/)[a-z0-9-]+/)?)(#[a-z]+)?"', lambda m: m.group(1) + 'hi/' + (m.group(2) or '') + '"', t)
     return t
 
 src = rd('tools/site.html')
@@ -171,6 +175,16 @@ m0 = body.index('<main>') + 6; m1 = body.index('</main>')
 top, mid, end = body[:m0], body[m0:m1], body[m1:]
 cuts = [m.start() for m in re.finditer(r'<section class="page" data-p="', mid)] + [len(mid)]
 part = {re.match(r'<section class="page" data-p="(\w+)"', mid[a:]).group(1): mid[a:b] for a, b in zip(cuts, cuts[1:])}
+MAIN = list(P)
+heads = {}
+for k in sorted(os.listdir('articles')):
+    if os.path.isfile(f'articles/{k}/hi/index.html'):
+        heads[k] = tuple(json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', rd(f'articles/{k}/{x}index.html'), re.S).group(1))['@graph'][0]['headline'] for x in ('', 'hi/'))
+heads.pop('hi', None)
+ipc = dict(re.findall(r'^([0-9A-Z]+)\|([^|\n]*)\|', rd('ipc-bns.js').split('const IPC = `')[1].split('`')[0], re.M))
+subs, _ = subpages.make(P, N, H, part['faq'], heads, ipc); part.update(subs)
+# On the FAQ page every answer carries a link to its own page.
+part['faq'] = re.sub(r'(<details id="([^"]+)">.*?)(</details>)', lambda m: m.group(1) + '<p class="fa">' + subpages.link(subpages.url_faq(m.group(2)), 'Open this answer on its own page', 'यह उत्तर अलग पृष्ठ पर खोलें') + '</p>' + m.group(3), part['faq'], flags=re.S)
 assert list(sorted(part)) == list(sorted(P)), set(part) ^ set(P)
 
 # The search on Home and Articles: items from the article cards and the FAQ, words from tools/search-words.txt.
@@ -186,7 +200,7 @@ def search_js():
     for sec in re.findall(r'<section class="fq">(.*?)</section>', part['faq'], re.S):
         h = hi('h2', sec)
         for i, d in re.findall(r'<details id="([^"]+)">(.*?)</details>', sec, re.S):
-            q = hi('summary', d); item(i, 'q', [path('faq', l) + '#' + i for l in ('en', 'hi')], [q, ('', ''), h], ' '.join(q))
+            q = hi('summary', d); item(i, 'q', [path(subpages.KEY[i], l) for l in ('en', 'hi')], [q, ('', ''), h], ' '.join(q))
     for line in rd('tools/search-words.txt').splitlines():
         if line.startswith('+ '):
             i, u, *w = [x.strip() for x in line[2:].split(' | ')]; p, _, a = u.partition('#')
@@ -205,19 +219,21 @@ for g in graph:
     if g['@type'] == 'Person': g.update(url=S + '/profile/', hasCredential={"@type": "EducationalOccupationalCredential", "name": "B.Sc., MBA, LL.B."}); full = g
     if g['@type'] == 'LegalService': g.update(hasMap=MAP, sameAs=[MAP]); firm = g
 KIND = {'profile': 'ProfilePage', 'contact': 'ContactPage', 'articles': 'CollectionPage'}
-OLD = json.dumps({p: P[p][0] for p in P if p != 'home'})
+OLD = json.dumps({p: P[p][0] for p in MAIN if p != 'home'})
 
 for p, (a, te, de, th, dh) in P.items():
     for l in ('en', 'hi'):
         u, t, d = S + path(p, l), (te, th)[l == 'hi'], (de, dh)[l == 'hi']
         e = lambda x: html.escape(x)
+        up = subpages.PARENT.get(p)
         if p == 'home': g = graph if l == 'en' else graph + [{"@type": "WebPage", "url": u, "name": t, "inLanguage": "hi"}]
         else:
             w = {"@type": KIND.get(p, 'WebPage'), "@id": u, "url": u, "name": t, "description": d, "inLanguage": l, "isPartOf": {"@id": S + "/#website"}}
             w['mainEntity' if p in ('profile', 'contact') else 'about'] = {"@id": person['@id'] if p != 'contact' else firm['@id']}
             g = [w] + ([full, firm] if p in ('profile', 'contact') else [person]) + [{"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": ('Saurabh Misra, Advocate', 'सौरभ मिश्रा, अधिवक्ता')[l == 'hi'], "item": S + path('home', l)},
-                {"@type": "ListItem", "position": 2, "name": t.split(' | ')[0], "item": u}]}]
+                *([{"@type": "ListItem", "position": 2, "name": P[up][3 if l == 'hi' else 1].split(' | ')[0], "item": S + path(up, l)}] if up else []),
+                {"@type": "ListItem", "position": 3 if up else 2, "name": t.split(' | ')[0], "item": u}]}]
             if p == 'advice': g.append({"@type": "Service", "name": t.split(' | ')[0], "serviceType": ('Written legal opinion', 'लिखित विधिक राय')[l == 'hi'], "description": d, "url": u, "areaServed": {"@type": "City", "name": "Lucknow"}, "provider": {k: firm[k] for k in ('@type', '@id', 'name', 'url', 'telephone', 'address')}})
         head = f'''<!DOCTYPE html>
 <html lang="{l}">
@@ -239,10 +255,10 @@ for p, (a, te, de, th, dh) in P.items():
 <body data-at="{p}">'''
         lg = ''.join(f'<a href="{path(p, x)}" lang="{x}" data-l="{x}"{" aria-current=" + chr(34) + "page" + chr(34) if x == l else ""}>{n}</a>' for x, n in (('en', 'English'), ('hi', 'हिन्दी')))
         b = translate(top.replace('{{LANG}}', lg) + part[p] + end, l)
-        cur = 'contact' if p == 'meeting' else p
+        cur = 'contact' if p == 'meeting' else up or p
         cut = b.index('</header>')
         b = re.sub(r'(<a (?:class="btn" )?href="#%s")(?=>)' % cur, r'\1 aria-current="page"', b[:cut]) + b[cut:]
-        wr(path(p, l)[1:] + 'index.html', head + boxes(links(b, l), l).replace('src="/search.js"', f'src="/search.js?v={sver}"'))
+        wr(path(p, l)[1:] + 'index.html', head + boxes(links(b, l), l, bool(up)).replace('src="/search.js"', f'src="/search.js?v={sver}"'))
 
 # The menu and trail in the articles.
 slugs = [x for x in re.findall(r'/articles/([a-z0-9-]+)/</loc>', rd('sitemap.xml')) if x != 'hi']

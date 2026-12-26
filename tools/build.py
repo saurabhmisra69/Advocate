@@ -122,6 +122,31 @@ cuts = [m.start() for m in re.finditer(r'<section class="page" data-p="', mid)] 
 part = {re.match(r'<section class="page" data-p="(\w+)"', mid[a:]).group(1): mid[a:b] for a, b in zip(cuts, cuts[1:])}
 assert list(sorted(part)) == list(sorted(P)), set(part) ^ set(P)
 
+# The search on Home and Articles: items from the article cards and the FAQ, words from tools/search-words.txt.
+def search_js():
+    strip = lambda x: html.unescape(re.sub('<[^>]+>', '', x)).strip()
+    both = lambda m: (strip(m.group(2)), html.unescape(m.group(1)))
+    hi = lambda tag, t: both(re.search(r'<%s[^>]*? data-hi="([^"]*)"[^>]*>(.*?)</' % tag, t, re.S))
+    items, groups = [], []
+    def item(i, t, u, a, k): items.append({'id': i, 't': t, 'u': u, 'en': [x[0] for x in a], 'hi': [x[1] for x in a], 'k': k})
+    for k, c in re.findall(r'<li data-k="([^"]*)">(.*?)</li>', part['articles'], re.S):
+        s = re.search(r'href="/articles/([a-z0-9-]+)/"', c).group(1); a = [hi('a class="al"', c), hi('p', c), hi('span class=ck', c)]
+        item(s, 'a', [f'/articles/{s}/', f'/articles/{s}/hi/'], a, html.unescape(k) + ' ' + ' '.join(y for x in a for y in x))
+    for sec in re.findall(r'<section class="fq">(.*?)</section>', part['faq'], re.S):
+        h = hi('h2', sec)
+        for i, d in re.findall(r'<details id="([^"]+)">(.*?)</details>', sec, re.S):
+            q = hi('summary', d); item(i, 'q', [path('faq', l) + '#' + i for l in ('en', 'hi')], [q, ('', ''), h], ' '.join(q))
+    for line in rd('tools/search-words.txt').splitlines():
+        if line.startswith('+ '):
+            i, u, *w = [x.strip() for x in line[2:].split(' | ')]; p, _, a = u.partition('#')
+            item(i, i[0].replace('a', 'p'), [path(p, l) + ('#' + a if a else '') for l in ('en', 'hi')], [(w[0], w[1]), (w[2], w[3]), ('', '')], ' '.join(w))
+        elif line[:2] in ('= ', '~ '):
+            ids, w = line[2:].split(' : ', 1); groups.append([int(line[0] == '~'), [x.strip() for x in ids.split(',')], ','.join(dict.fromkeys(x.strip() for x in w.split(',')))])
+    known = {x['id'] for x in items}
+    for g in groups: assert set(g[1]) <= known, ('search-words.txt: no such result', set(g[1]) - known)
+    return rd('tools/search.js').replace('/*DATA*/{ items: [], groups: [] }', json.dumps({'items': items, 'groups': groups}, ensure_ascii=False, separators=(',', ':')))
+sj = search_js(); wr('search.js', sj); sver = hashlib.sha1(sj.encode()).hexdigest()[:8]
+
 person = {"@type": "Person", "@id": S + "/#saurabh-misra", "name": "Saurabh Misra", "alternateName": "सौरभ मिश्रा", "url": S + "/profile/"}
 graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', src, re.S).group(1))['@graph']
 MAP = 'https://maps.google.com/maps?cid=5368218240433949358'
@@ -166,7 +191,7 @@ for p, (a, te, de, th, dh) in P.items():
         cur = 'contact' if p == 'meeting' else p
         cut = b.index('</header>')
         b = re.sub(r'(<a (?:class="btn" )?href="#%s")(?=>)' % cur, r'\1 aria-current="page"', b[:cut]) + b[cut:]
-        wr(path(p, l)[1:] + 'index.html', head + links(b, l))
+        wr(path(p, l)[1:] + 'index.html', head + links(b, l).replace('src="/search.js"', f'src="/search.js?v={sver}"'))
 
 # The menu and trail in the articles.
 slugs = [x for x in re.findall(r'/articles/([a-z0-9-]+)/</loc>', rd('sitemap.xml')) if x != 'hi']

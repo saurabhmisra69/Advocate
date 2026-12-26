@@ -5,9 +5,11 @@ Edit tools/site.html (every page, English with the Hindi in data-hi), then run: 
 It writes index.html, hi/, profile/, faq/ and the rest, site.css and sitemap.xml, and keeps the
 menu links in the articles right. Do not edit the built pages by hand. Articles are separate files.
 """
-import hashlib, html, json, os, re, subprocess
+import hashlib, html, json, os, re, subprocess, sys
 from html.parser import HTMLParser
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, 'tools'); sys.dont_write_bytecode = True
+import calculators
 S = 'https://saurabhmisra.in'
 rd = lambda f: open(f, encoding='utf8', newline='').read()
 def wr(f, t):
@@ -41,6 +43,10 @@ P = {
   'Articles on mutual divorce, maintenance, child custody, DV Act, 498A, rights on arrest, anticipatory bail and cheque bounce, in English and Hindi.',
   'कानूनी लेख, हिन्दी और अंग्रेज़ी में' + H,
   'तलाक, भरण-पोषण, बच्चों की अभिरक्षा, घरेलू हिंसा, धारा 498A, गिरफ्तारी, जमानत और चेक बाउंस पर लेख, निर्णयों सहित।'),
+ 'calculators': ('legal-calculators', 'Legal Calculators: Bail, Appeal, Divorce' + N,
+  'Free calculators for Indian law: default bail, last date for appeal, mutual divorce, maintenance arrears, IPC to BNS, shares without a will and cheque bounce.',
+  'कानूनी कैलकुलेटर: जमानत, अपील, तलाक' + H,
+  'डिफ़ॉल्ट जमानत, अपील की अंतिम तारीख, आपसी तलाक, भरण-पोषण का बकाया, आईपीसी से बीएनएस, बिना वसीयत के हिस्से और चेक बाउंस के कैलकुलेटर।'),
  'faq': ('faq', 'Common Legal Questions Answered' + N,
   'Short answers to common legal questions: FIR and police, arrest and bail, divorce and maintenance, property, cheque bounce, consumer court, legal notice and summons.',
   'सामान्य कानूनी प्रश्न और उत्तर' + H,
@@ -62,6 +68,11 @@ P = {
   'अस्वीकरण' + H,
   'सौरभ मिश्रा, अधिवक्ता की वेबसाइट का अस्वीकरण। यह वेबसाइट केवल जानकारी के लिए है, विज्ञापन या काम माँगने का माध्यम नहीं।'),
 }
+# The calculator boxes come from tools/calculators.py. The scripts carry a version, so that a change reaches every reader.
+cver = {f: hashlib.sha1(rd(f).encode()).hexdigest()[:8] for f in ('calc.js', 'ipc-bns.js')}
+def boxes(t, l):
+    t = re.sub(r'<!--calc:([a-z]+)-->.*?<!--/calc-->', lambda m: f'<!--calc:{m.group(1)}-->{calculators.block(m.group(1), l)}<!--/calc-->', t, flags=re.S)
+    return re.sub(r'src="/(calc|ipc-bns)\.js(?:\?v=\w+)?"', lambda m: f'src="/{m.group(1)}.js?v={cver[m.group(1) + ".js"]}"', t)
 def path(p, l): a = P[p][0]; return '/' + (a + '/' if a else '') + ('hi/' if l == 'hi' else '')
 
 VOID = set('area base br col embed hr img input link meta source track wbr path rect circle ellipse use'.split())
@@ -109,7 +120,7 @@ def links(t, l):
         return 'href="%s%s"' % (path(p, l), '#' + a if a else '') if p in P else m.group(0)
     t = re.sub(r'href="#([a-z~]+)"(?!\s+style="--c)', f, t)
     t = re.sub(r'src="(?!/|https?:|data:)([^"]+)"', r'src="/\1"', t)
-    if l == 'hi': t = re.sub(r'(<a class="al" href="/articles/[a-z0-9-]+/)"', r'\1hi/"', t)
+    if l == 'hi': t = re.sub(r'(<a class="al" href="/articles/[a-z0-9-]+/)(#[a-z]+)?"', lambda m: m.group(1) + 'hi/' + (m.group(2) or '') + '"', t)
     return t
 
 src = rd('tools/site.html')
@@ -191,7 +202,7 @@ for p, (a, te, de, th, dh) in P.items():
         cur = 'contact' if p == 'meeting' else p
         cut = b.index('</header>')
         b = re.sub(r'(<a (?:class="btn" )?href="#%s")(?=>)' % cur, r'\1 aria-current="page"', b[:cut]) + b[cut:]
-        wr(path(p, l)[1:] + 'index.html', head + links(b, l).replace('src="/search.js"', f'src="/search.js?v={sver}"'))
+        wr(path(p, l)[1:] + 'index.html', head + boxes(links(b, l), l).replace('src="/search.js"', f'src="/search.js?v={sver}"'))
 
 # The menu and trail in the articles.
 slugs = [x for x in re.findall(r'/articles/([a-z0-9-]+)/</loc>', rd('sitemap.xml')) if x != 'hi']
@@ -199,7 +210,7 @@ slugs += [x for x in sorted(os.listdir('articles')) if x != 'hi' and os.path.isd
 for s in slugs:
     for l in ('en', 'hi'):
         f = f'articles/{s}/{"hi/" if l == "hi" else ""}index.html'; t = rd(f)
-        t = re.sub(r'href="/#([a-z]+)"', lambda m: f'href="{path(m.group(1), l)}"', t)
+        t = re.sub(r'href="/#([a-z]+)"', lambda m: f'href="{path(m.group(1), l)}"', t); t = boxes(t, l)
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', t, re.S); j = json.loads(m.group(1)); a = j['@graph'][0]
         a['author'] = a['publisher'] = person
         j['@graph'][1]['itemListElement'] = [{"@type": "ListItem", "position": i + 1, "name": n, "item": S + x} for i, (n, x) in enumerate((

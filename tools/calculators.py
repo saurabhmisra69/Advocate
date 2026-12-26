@@ -1,0 +1,82 @@
+"""The boxes of the calculators run by calc.js and ipc-bns.js. build.py puts them where <!--calc:NAME--> ... <!--/calc--> stands,
+in the articles and in tools/site.html. Change the wording of a box here and that of its results in the .js file, then run the build."""
+CSS = ('<style>.cdc{margin:1.6em 0;padding:clamp(16px,3vw,26px);background:#fff;border:1px solid var(--edge);border-left-width:5px;border-radius:4px}.cdc[hidden],.cqc [hidden]{display:none}.cdc h3{margin:0 0 .4em}'
+ '.cdc label{display:block;margin:14px 0 6px;font-weight:700;font-size:18px}.cdc input,.cdc select{width:100%;max-width:340px;box-sizing:border-box;min-height:48px;padding:8px 12px;border:1px solid #8d7a45;border-radius:4px;background:#fff;color:var(--ink);font:inherit;font-size:18px}'
+ '.cqc select{max-width:100%}.cdc button{min-height:44px;margin:16px 0 0;padding:6px 18px;border:1px solid #8d7a45;border-radius:4px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}.cdc input:focus-visible,.cdc select:focus-visible,.cdc button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}'
+ '.cdc .cdh{margin:-2px 0 8px!important;font-size:16px!important;line-height:1.4;color:var(--soft)}.cdc .cdx{margin:14px 0 0!important;padding:14px;border:1px solid var(--edge);border-radius:4px;background:var(--tint);font-size:17px!important}.cdr{margin:12px 0 0;padding:10px 14px;background:var(--tint);border-left:4px solid var(--edge);border-radius:0 4px 4px 0}'
+ '.cdc .cde{margin:10px 0 0;font-size:17px}.cdr>*{display:block}.cdr span{font-size:17px}.cdr b{font-size:21px;line-height:1.35}.cdr small{font-size:16px;color:var(--soft)}.cdr .cdp,.cde{color:var(--red);font-weight:700}.cdr.cdk{padding:14px;background:var(--navy);border:0;border-radius:4px}.cdk span,.cdk b,.cdk small{color:var(--on)}.cdr.cdk .cdp{color:var(--hd)}'
+ '.cqc fieldset{margin:14px 0 0;padding:2px 14px 14px;border:1px solid var(--edge);border-radius:4px}.cqc legend{padding:0 6px;font-weight:700;font-size:17px}.cqc .two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.cqc .two>div{display:flex;flex-direction:column;justify-content:flex-end}@media(max-width:360px){.cqc .two{grid-template-columns:1fr}}'
+ '.cdc .cdn{margin:14px 0 0!important;font-size:16px!important;color:var(--soft)}@media print{.cdc{display:none}}</style>')
+
+def block(name, l, page=False):
+    """name of the box, language (en or hi), page: true on a built page, where the appeal box has its own place"""
+    t = lambda e, h: h if l == 'hi' else e
+    pre = {'divorce': 'qd', 'arrears': 'qm', 'shares': 'qs', 'ipc': 'qi', 'appeal': 'qa'}[name]
+    out = lambda k: f'<div class="cdo" data-k="{k}" aria-live="polite"></div>'
+    def lab(k, text, hint, attr=''):
+        return (f'<label for="{pre}-{k}"{attr}>{text}</label>' + (f'<p class="cdh" id="{pre}-{k}h">{hint}</p>' if hint else ''), f' aria-describedby="{pre}-{k}h"' if hint else '')
+    def date(k, text, hint=''): a, d = lab(k, text, hint); return f'{a}<input type="date" id="{pre}-{k}" data-f="{k}" autocomplete="off"{d}>{out(k)}'
+    def amt(k, text, hint='', ph=''): a, d = lab(k, text, hint); return f'{a}<input type="text" inputmode="numeric" id="{pre}-{k}" data-f="{k}" autocomplete="off"{d}{" placeholder=" + chr(34) + ph + chr(34) if ph else ""}>{out(k)}'
+    def sel(k, text, opts, hint=''): a, d = lab(k, text, hint); return f'{a}<select id="{pre}-{k}" data-f="{k}"{d}>' + ''.join(f'<option value="{v}">{x}</option>' for v, x in opts) + '</select>'
+    yn = [('', t('Choose', 'चुनें')), ('y', t('Yes', 'हाँ')), ('n', t('No', 'नहीं'))]; ny = [('n', t('No', 'नहीं')), ('y', t('Yes', 'हाँ'))]
+    count = lambda m: [(str(i), str(i) if i else t('None', 'कोई नहीं')) for i in range(m + 1)]
+    safe = t('Nothing you enter here is saved or sent to anyone. ', 'यहाँ भरी गई कोई भी जानकारी न सहेजी जाती है और न किसी को भेजी जाती है। ')
+    if name == 'divorce':
+        aid, h = 'dates', t('Work out the dates for mutual divorce', 'आपसी सहमति से तलाक की तारीखें निकालें')
+        p = t('Fill in the first two dates. The rest appears below.', 'पहली दो तारीखें भरें। बाकी नीचे दिख जाएगा।')
+        b = (date('m', t('Date of the marriage', 'विवाह की तारीख'), t('For a marriage under the Special Marriage Act, the date on the certificate.', 'विशेष विवाह अधिनियम में विवाह हुआ हो, तो प्रमाणपत्र वाली तारीख।'))
+           + date('s', t('Living apart since', 'किस तारीख से अलग रह रहे हैं'), t('The day from which the two stopped living as husband and wife.', 'जिस दिन से दोनों ने पति-पत्नी की तरह रहना बंद किया।'))
+           + date('p', t('Date the joint petition was or will be filed (if known)', 'संयुक्त याचिका दायर होने की तारीख (यदि पता हो)')) + out('end'))
+        n = safe + t('The dates are for guidance and are not legal advice. This is for marriages under the Hindu Marriage Act and the Special Marriage Act. Give the true dates in court, as both have to state them on affidavit.', 'ये तारीखें केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं। यह हिंदू विवाह अधिनियम और विशेष विवाह अधिनियम के विवाहों के लिए है। न्यायालय में सही तारीखें ही दें, क्योंकि दोनों को उन्हें शपथपत्र पर बताना होता है।')
+    elif name == 'arrears':
+        aid, h = 'arrears', t('Work out the arrears of maintenance', 'भरण-पोषण का बकाया निकालें')
+        p = t('Keep the order with you. The first four answers are needed.', 'आदेश अपने पास रखें। पहले चार उत्तर आवश्यक हैं।')
+        b = (sel('kind', t('Under which law is the order?', 'आदेश किस कानून में हुआ है?'), [('a', t('Section 144 BNSS / 125 Cr.P.C.', 'धारा 144 बीएनएसएस / 125 सीआरपीसी')), ('b', t('Any other law', 'कोई दूसरा कानून'))], t('Other laws are, for example, the Domestic Violence Act or section 24 of the Hindu Marriage Act.', 'दूसरे कानून जैसे घरेलू हिंसा अधिनियम या हिंदू विवाह अधिनियम की धारा 24।'))
+           + amt('rate', t('Amount ordered for each month', 'आदेश में प्रतिमाह की राशि'), t('For wife and children together, or for one of them.', 'पत्नी और बच्चों की मिलाकर, या किसी एक की।'), '10000')
+           + date('from', t('Payable from which date?', 'किस तारीख से देय है?'), t('The order says this. It may be the date of the application or the date of the order.', 'यह आदेश में लिखा होता है। यह आवेदन की तारीख भी हो सकती है और आदेश की भी।'))
+           + date('order', t('Date of the order', 'आदेश की तारीख'))
+           + date('upto', t('Calculate up to', 'किस तारीख तक का हिसाब'), t('If left blank, up to today.', 'खाली छोड़ने पर आज तक।'))
+           + amt('paid', t('Paid so far under this order', 'इस आदेश में अब तक मिला'))
+           + amt('other', t('Received for the same months under another order', 'इन्हीं महीनों के लिए किसी दूसरे आदेश में मिला'), t('This is adjusted. Tell the court about every such order.', 'यह राशि समायोजित होती है। ऐसा हर आदेश न्यायालय को बताएँ।'))
+           + amt('vol', t('Sent on his own, before any order', 'किसी आदेश से पहले अपनी ओर से भेजा'), t('For the same months. It is shown separately.', 'इन्हीं महीनों के लिए। इसे अलग दिखाया जाएगा।')) + out('end'))
+        n = safe + t('The figures are for guidance and are not legal advice. If the monthly amount was changed later, work out each period separately.', 'ये आँकड़े केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं। यदि बाद में मासिक राशि बदली गई हो, तो हर अवधि का हिसाब अलग करें।')
+    elif name == 'shares':
+        aid, h = 'shares', t('Work out the shares when a Hindu man leaves no will', 'हिंदू पुरुष की वसीयत न हो, तो हिस्से निकालें')
+        p = t('Answer for those who were living on the day he died.', 'जो लोग उनकी मृत्यु के दिन जीवित थे, उनके बारे में उत्तर दें।')
+        nth = [t('First', 'पहला'), t('Second', 'दूसरा'), t('Third', 'तीसरा')]; nthf = [t('First', 'पहली'), t('Second', 'दूसरी'), t('Third', 'तीसरी')]
+        two = lambda *x: '<div class="two">' + ''.join(f'<div>{y}</div>' for y in x) + '</div>'
+        b = (two(sel('wife', t('Is his wife living?', 'क्या पत्नी जीवित हैं?'), yn), sel('mother', t('Is his mother living?', 'क्या माता जीवित हैं?'), yn))
+           + two(sel('sons', t('Sons living', 'जीवित पुत्र'), count(10)), sel('daus', t('Daughters living', 'जीवित पुत्रियाँ'), count(10)))
+           + f'<p class="cdh" style="margin-top:6px!important">{t("Count married daughters and adopted children too.", "विवाहित पुत्रियों और गोद लिए बच्चों को भी गिनें।")}</p>'
+           + sel('psn', t('Did any son die before him?', 'क्या किसी पुत्र की मृत्यु उनसे पहले हुई?'), [('0', t('No', 'नहीं'))] + [(str(i), t('Yes, ', 'हाँ, ') + str(i)) for i in (1, 2, 3)])
+           + ''.join(f'<fieldset data-p="ps{i}" hidden><legend>{nth[i]}{t(" son who died earlier", " पुत्र, जो पहले गुजर गए")}</legend>' + two(sel(f'psw{i}', t('Is his widow living?', 'क्या उनकी विधवा जीवित हैं?'), ny), sel(f'psc{i}', t('His children', 'उनकी संतानें'), count(8))) + '</fieldset>' for i in range(3))
+           + sel('pdn', t('Did any daughter die before him?', 'क्या किसी पुत्री की मृत्यु उनसे पहले हुई?'), [('0', t('No', 'नहीं'))] + [(str(i), t('Yes, ', 'हाँ, ') + str(i)) for i in (1, 2, 3)])
+           + ''.join(f'<fieldset data-p="pd{i}" hidden><legend>{nthf[i]}{t(" daughter who died earlier", " पुत्री, जो पहले गुजर गईं")}</legend>' + sel(f'pdc{i}', t('Her children', 'उनकी संतानें'), count(8)) + '</fieldset>' for i in range(3))
+           + '<div data-p="far" hidden>' + sel('father', t('Is his father living?', 'क्या पिता जीवित हैं?'), yn, t('The father inherits only when there is no wife, child or mother.', 'पिता को हिस्सा तभी मिलता है जब पत्नी, संतान या माता न हों।')) + '<div data-p="bs" hidden>' + sel('bs', t('Brothers and sisters living', 'जीवित भाई और बहनें'), count(12)) + '</div></div>'
+           + amt('val', t('Value of his property in rupees (if you wish)', 'संपत्ति का मूल्य, रुपये में (यदि चाहें)')) + out('end'))
+        n = [t('This is for his own property, or for his own share after a partition of ancestral property. It does not cover agricultural land in Uttar Pradesh, which follows section 108 of the U.P. Revenue Code and has a different order of heirs.', 'यह उनकी अपनी संपत्ति के लिए है, या पैतृक संपत्ति के बँटवारे के बाद उनके अपने हिस्से के लिए। उत्तर प्रदेश की कृषि भूमि इसमें नहीं आती। उस पर उत्तर प्रदेश राजस्व संहिता की धारा 108 लागू होती है, जिसमें वारिसों का क्रम अलग है।'),
+             t('It applies to Hindus, Buddhists, Jains and Sikhs. A child in the womb counts if born alive. A nominee is not an owner by that alone. ', 'यह हिंदू, बौद्ध, जैन और सिख पर लागू है। गर्भ में रहा बच्चा जीवित जन्म ले, तो गिना जाता है। केवल नॉमिनी होने से कोई स्वामी नहीं बनता। ') + safe + t('The shares are for guidance and are not legal advice.', 'ये हिस्से केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं।')]
+    elif name == 'ipc':
+        aid, h = 'finder', t('Find the new section', 'नई धारा खोजें')
+        p = t('Write one section or several, as in the FIR. For example 323, 504, 506.', 'एक या कई धाराएँ लिखें, जैसी एफआईआर में हैं। जैसे 323, 504, 506।')
+        b = (sel('mode', t('Which section do you have?', 'आपके पास कौन-सी धारा है?'), [('o', t('Old: Indian Penal Code (IPC)', 'पुरानी: भारतीय दंड संहिता (आईपीसी)')), ('n', t('New: Bharatiya Nyaya Sanhita (BNS)', 'नई: भारतीय न्याय संहिता (बीएनएस)'))])
+           + f'<label for="qi-q"><span data-p="lo">{t("IPC section", "आईपीसी की धारा")}</span><span data-p="ln" hidden>{t("BNS section", "बीएनएस की धारा")}</span></label><input type="text" id="qi-q" data-f="q" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{t("420", "420")}">' + out('q')
+           + date('d', t('Date of the incident (if you wish)', 'घटना की तारीख (यदि चाहें)'), t('It decides which of the two laws applies.', 'इसी से तय होता है कि कौन-सा कानून लगेगा।')) + out('end'))
+        n = safe + t('A section shown here is the one that took the place of the old one. The wording or the punishment may have changed, so read the new section also.', 'यहाँ वह धारा दिखती है जिसने पुरानी धारा का स्थान लिया। शब्द या सजा बदली हो सकती है, इसलिए नई धारा भी पढ़ लें।')
+    else:
+        aid, h = 'appeal', t('Last date for appeal or revision', 'अपील या निगरानी की अंतिम तारीख')
+        p = t('Choose the order and give its date.', 'आदेश चुनें और उसकी तारीख भरें।')
+        G = [(t('Criminal case', 'आपराधिक मामला'), [('c1', 'Convicted by a Magistrate', 'मजिस्ट्रेट से सजा'), ('c2', 'Convicted by the Sessions Court', 'सेशन न्यायालय से सजा'), ('c0', 'Sentence of death', 'मृत्युदंड'), ('c3', 'Acquittal, police case (victim)', 'दोषमुक्ति, पुलिस केस (पीड़ित)'), ('c4', 'Acquittal, complaint case', 'दोषमुक्ति, परिवाद'), ('c5', 'Other order (criminal revision)', 'अन्य आदेश (आपराधिक निगरानी)'), ('c6', 'SC/ST Act: judgment or bail', 'एससी/एसटी एक्ट: निर्णय या जमानत'), ('c7', 'Domestic Violence Act order', 'घरेलू हिंसा अधिनियम का आदेश')]),
+             (t('Family Court', 'परिवार न्यायालय'), [('f1', 'Divorce, custody or other decree', 'तलाक, अभिरक्षा या अन्य डिक्री'), ('f2', 'Maintenance order (revision)', 'भरण-पोषण आदेश (निगरानी)')]),
+             (t('Civil case', 'दीवानी मामला'), [('v1', 'Decree: appeal to District Judge', 'डिक्री: जिला न्यायाधीश को अपील'), ('v2', 'Decree or order: High Court', 'डिक्री या आदेश: उच्च न्यायालय'), ('v3', 'Civil revision', 'दीवानी निगरानी'), ('v4', 'Review', 'पुनर्विलोकन (रिव्यू)'), ('v5', 'Ex parte decree: set aside', 'एकपक्षीय डिक्री अपास्त कराना'), ('v6', 'Dismissed in default: restore', 'अदम पैरवी में खारिज: पुनर्स्थापन'), ('v7', 'High Court: special appeal', 'उच्च न्यायालय: विशेष अपील'), ('s1', 'Supreme Court: special leave', 'उच्चतम न्यायालय: विशेष अनुमति')]),
+             (t('Land and revenue, U.P.', 'राजस्व मामला, उ.प्र.'), [('r1', 'Mutation order of Tehsildar', 'तहसीलदार का दाखिल खारिज आदेश'), ('r2', 'First appeal', 'प्रथम अपील'), ('r3', 'Second appeal', 'द्वितीय अपील'), ('r4', 'Revision', 'निगरानी')]),
+             (t('Consumer, RERA, rent, accident', 'उपभोक्ता, रेरा, किराया, दुर्घटना'), [('o1', 'District Consumer Commission', 'जिला उपभोक्ता आयोग'), ('o2', 'State Consumer Commission', 'राज्य उपभोक्ता आयोग'), ('o3', 'RERA', 'रेरा'), ('o4', 'RERA Appellate Tribunal', 'रेरा अपीलीय अधिकरण'), ('o5', 'Rent Authority, U.P.', 'किराया प्राधिकारी, उ.प्र.'), ('o6', 'Motor accident award', 'मोटर दुर्घटना का अधिनिर्णय')])]
+        b = (f'<label for="qa-kind">{t("What is to be challenged?", "किसके विरुद्ध जाना है?")}</label><select id="qa-kind" data-f="kind"><option value="">{t("Choose", "चुनें")}</option>' + ''.join(f'<optgroup label="{g}">' + ''.join(f'<option value="{v}">{t(e, x)}</option>' for v, e, x in o) + '</optgroup>' for g, o in G) + '</select>'
+           + '<label for="qa-d">' + ''.join(f'<span data-p="h{k}"{"" if k == "o" else " hidden"}>{x}</span>' for k, x in (('o', t('Date of the judgment or order', 'निर्णय या आदेश की तारीख')), ('r', t('Date you received the order', 'आदेश आपको मिलने की तारीख')), ('k', t('Date of the decree, or the day you came to know of it if no summons was served', 'डिक्री की तारीख, या समन न मिला हो तो जिस दिन डिक्री का पता चला')), ('x', t('Date of dismissal', 'खारिज होने की तारीख')))) + '</label><input type="date" id="qa-d" data-f="d" autocomplete="off">' + out('d')
+           + '<div data-p="copy">' + date('ap', t('Certified copy applied for on (if applied)', 'प्रमाणित प्रति (नकल) का आवेदन कब दिया (यदि दिया हो)')) + date('rd', t('Copy ready on', 'नकल कब तैयार हुई'), t('Both dates are on the back or the last page of the copy.', 'दोनों तारीखें नकल के पीछे या अंतिम पृष्ठ पर लिखी होती हैं।')) + '</div>' + out('end'))
+        n = [t('Do not leave it for the last day. Court holidays are not taken into account here, except Sundays.', 'इसे अंतिम दिन के लिए न छोड़ें। रविवार को छोड़कर न्यायालय की छुट्टियाँ यहाँ नहीं देखी गई हैं।'),
+             safe + t('The dates are for guidance and are not legal advice. Some special laws have their own periods. Have the date checked against the order and the certified copy.', 'ये तारीखें केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं। कुछ विशेष कानूनों में अलग अवधि है। तारीख को आदेश और प्रमाणित प्रति से जँचवा लें।')]
+    more = '' if name == 'appeal' else f'<p class="cdn"><a href="/legal-calculators/{"hi/" if l == "hi" else ""}">{t("All legal calculators", "सभी कानूनी कैलकुलेटर")}</a></p>'
+    n = ''.join(f'<p class="cdn">{x}</p>' for x in ([n] if isinstance(n, str) else n))
+    tag = 'h2' if name == 'appeal' else 'h3'
+    return f'{CSS}<section class="cdc cqc" id="{aid}" data-c="{name}" hidden aria-labelledby="{pre}-t"><{tag} id="{pre}-t">{h}</{tag}><p>{p}</p>{b}<button type="button" class="cqr">{t("Clear", "साफ़ करें")}</button>{n}{more}</section>'

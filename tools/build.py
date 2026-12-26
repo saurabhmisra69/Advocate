@@ -139,7 +139,7 @@ def search_js():
     for line in rd('tools/search-words.txt').splitlines():
         if line.startswith('+ '):
             i, u, *w = [x.strip() for x in line[2:].split(' | ')]; p, _, a = u.partition('#')
-            item(i, i[0].replace('a', 'p'), [path(p, l) + ('#' + a if a else '') for l in ('en', 'hi')], [(w[0], w[1]), (w[2], w[3]), ('', '')], ' '.join(w))
+            item(i, i[0].replace('a', 'p'), [(p + ('hi/' if l == 'hi' else '') if p[0] == '/' else path(p, l)) + ('#' + a if a else '') for l in ('en', 'hi')], [(w[0], w[1]), (w[2], w[3]), ('', '')], ' '.join(w))
         elif line[:2] in ('= ', '~ '):
             ids, w = line[2:].split(' : ', 1); groups.append([int(line[0] == '~'), [x.strip() for x in ids.split(',')], ','.join(dict.fromkeys(x.strip() for x in w.split(',')))])
     known = {x['id'] for x in items}

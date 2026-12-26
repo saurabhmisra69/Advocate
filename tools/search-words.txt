@@ -12,9 +12,10 @@
 + a-property | property | Property and succession | संपत्ति और उत्तराधिकार | Property disputes, partition, stay (injunction), succession and wills | संपत्ति विवाद, बँटवारा, स्टे (निषेधाज्ञा), उत्तराधिकार और वसीयत
 + a-civil | civil | Civil suits and recovery of money | दीवानी वाद और धन की वसूली | Recovery of money, contracts, arbitration, civil trials, appeals and revisions | धन की वसूली, अनुबंध, मध्यस्थता, दीवानी विचारण (ट्रायल), अपील और पुनरीक्षण
 + a-cheque | civil#cheque | Cheque bounce | चेक बाउंस | Cheque bounce cases (Section 138) | चेक बाउंस के मामले (धारा 138)
-+ a-consumer | consumer | Consumer and RERA | उपभोक्ता और रेरा | Consumer cases and builder disputes | उपभोक्ता मामले और बिल्डर से विवाद
++ a-consumer | consumer | Consumer cases | उपभोक्ता मामले | Consumer complaints and appeals | उपभोक्ता परिवाद और अपील
++ a-rera | rera | RERA cases | रेरा के मामले | Delay in possession, refund, compensation and appeals | कब्जे में देरी, धन-वापसी, मुआवजा और अपील
 + a-defame | criminal#complaints | Defamation and cheating complaints | मानहानि और धोखाधड़ी के परिवाद | Complaint cases before the Magistrate | मजिस्ट्रेट के समक्ष परिवाद
-+ a-society | property#societies | Housing societies and residents' associations | आवासीय सोसायटी और निवासी संघ | Disputes and advice | विवाद और सलाह
++ a-society | rwa | Residents' welfare associations | रेजिडेंट्स वेलफेयर एसोसिएशन | Elections, dues, accounts and common areas | चुनाव, बकाया, हिसाब और साझा क्षेत्र
 + g-opinion | advice | Written legal opinion | लिखित विधिक राय | A signed opinion on the papers of a matter | मामले के कागजात पर हस्ताक्षरित राय
 + g-cases | cases | Strategic litigation | रणनीतिक मुकदमेबाज़ी | The six stages of the work | काम के छह चरण
 + g-contact | contact | Contact and chambers | संपर्क और चैंबर | Address, phone, WhatsApp and directions | पता, फोन, व्हाट्सऐप और रास्ता
@@ -115,7 +116,7 @@
 ~ a-civil, cheque-bounce-section-138, online-upi-fraud-frozen-bank-account : paisa, paise, pesa, rupaye, rupya, rupees, money, bank, पैसा, पैसे, रुपये, रुपया, बैंक
 # ---- Consumer, builder
 = q-consumer-court, a-consumer : kharab, doctor, daktar, dawa galat, warranty claim, online shopping, kharab mobile, kharab gaadi, डॉक्टर, खराब, अस्पताल, consumer, consumer court, konsumer, kanjumar, upbhokta, upbhogta, upbhokta forum, grahak, graahak, customer, kharab saman, kharab maal, kharab samaan, defective, warranty, guarantee, refund, paisa wapas dukandar, dukandar, company nahi sun rahi, insurance claim, insurance, bima, beema, hospital, ilaj me laparwahi, laparwahi, medical negligence, doctor ki laparwahi, उपभोक्ता, उपभोक्ता फोरम, ग्राहक, खराब सामान, वारंटी, बीमा, कंज्यूमर, कंज्यूमर कोर्ट, इलाज में लापरवाही, लापरवाही, रिफंड
-= q-builder-delay, a-consumer : builder, bilder, bildar, rera, r e r a, flat, flat nahi diya, flat nahi mila, flat ka kabza, flat possession, possession nahi, apartment, booking, builder paise, awas vikas, avas vikas, lda, project delay, बिल्डर, रेरा, फ्लैट, फ्लैट नहीं मिला, फ्लैट का कब्जा, अपार्टमेंट, आवास विकास, एलडीए
+= q-builder-delay, a-rera, a-consumer : builder, bilder, bildar, rera, r e r a, flat, flat nahi diya, flat nahi mila, flat ka kabza, flat possession, possession nahi, apartment, booking, builder paise, awas vikas, avas vikas, lda, project delay, बिल्डर, रेरा, फ्लैट, फ्लैट नहीं मिला, फ्लैट का कब्जा, अपार्टमेंट, आवास विकास, एलडीए
 = a-society : society, sosaiti, sosayti, rwa, r w a, residents association, resident welfare, apartment association, maintenance charge society, society election, सोसायटी, सोसाइटी, आरडब्ल्यूए, निवासी संघ
 # ---- Notice, courts, pages
 = q-notice-summons : notice, notis, notish, nautis, legal notice, kanooni notice, kanuni notice, vakil ka notice, notice ka jawab, notice aaya, notice mila, summon, summons, saman, samman, sammon, samman aaya, court se notice, court se kagaz, warrant, varant, warant, waarant, nbw, bw, gair jamanati warrant, kurki, kudki, qurqi, 82, 83, tarikh, tareekh, peshi, court date, ex parte, ekpakshiya, नोटिस, कानूनी नोटिस, नोटिस का जवाब, समन, सम्मन, वारंट, कुर्की, तारीख, पेशी, एकपक्षीय

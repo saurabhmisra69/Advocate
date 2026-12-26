@@ -29,6 +29,12 @@
 + g-status | help#status | Know your case status | मुकदमे की स्थिति जानें | Next date, orders and cause list on the official pages | सरकारी वेबसाइट पर अगली तारीख, आदेश और वाद सूची
 + g-papers | help#papers | Papers to bring | साथ लाने के कागजात | A list to tick for each kind of case | हर तरह के मामले की सूची
 + g-urgent | help#urgent | Urgent help | तुरंत सहायता | Helplines, and what to do first | हेल्पलाइन, और सबसे पहले क्या करें
++ g-court | help#court | Which court for my case | मेरा मामला किस न्यायालय में जाएगा | Choose the subject and see where it goes | विषय चुनें और देखें कि मामला कहाँ जाता है
++ g-date | help#date | What happens on a court date | तारीख पर क्या होता है | On the day, and the stages of a case | उस दिन क्या करें, और मुकदमे के चरण
++ g-words | help#words | Court words in plain language | न्यायालय के शब्द, सरल भाषा में | Vakalatnama, stay, summons, decree and others | वकालतनामा, स्टे, समन, डिक्री और अन्य
++ g-consumer | calculators#consumer | Last date for a consumer complaint | उपभोक्ता परिवाद की अंतिम तारीख | Two years, and the right Commission | दो वर्ष, और सही आयोग
++ g-reply | calculators#reply | Last date for a written statement | लिखित कथन (जवाब) की अंतिम तारीख | Civil, commercial and consumer cases | दीवानी, वाणिज्यिक और उपभोक्ता मामले
++ g-interest | calculators#interest | Interest on money due | बकाया रकम पर ब्याज | Simple interest, with part payments | साधारण ब्याज, बीच के भुगतान सहित
 + g-aid | help#urgent | Free legal aid | निःशुल्क विधिक सहायता | Who can have an advocate at State expense | किसे राज्य के खर्च पर अधिवक्ता मिल सकता है
 + g-calc | calculators | Legal calculators | कानूनी कैलकुलेटर | All the calculators on this website | इस वेबसाइट के सभी कैलकुलेटर
 + g-bail | /articles/bail-kinds-and-procedure/#dates | Default bail date calculator | डिफ़ॉल्ट जमानत की तारीख निकालें | The 60, 90 or 180 days without a charge-sheet | आरोपपत्र के बिना 60, 90 या 180 दिन
@@ -41,6 +47,12 @@
 = g-shares, property-without-a-will-daughters-share, q-no-will : share calculator, shares calculator, inheritance calculator, succession calculator, property share calculator, kitna hissa, hissa kitna, kiska kitna hissa, kisko kitna hissa, hissa nikalna, hisse ka hisab, maa ka hissa, mata ka hissa, patni ka hissa, vidhwa ka hissa, widow share, mother share, wife share, bete ka hissa, bahu ka hissa, pote ka hissa, किसका कितना हिस्सा, कितना हिस्सा, हिस्सा कितना, पत्नी का हिस्सा, माँ का हिस्सा, मां का हिस्सा, विधवा का हिस्सा, पोते का हिस्सा, बहू का हिस्सा
 
 # ---- Help for litigants
+= g-court, g-help : which court, kaun sa court, kaunsi court, kis court mein, kahan case karein, kahan mukadma, case kahan hoga, jurisdiction, kshetradhikar, kaun si adalat, kis adalat mein, court list, lucknow bench districts, which high court, prayagraj ya lucknow, किस न्यायालय में, कौन सी अदालत, क्षेत्राधिकार
+= g-date, g-help : court date, court mein kya hota hai, tarikh par kya hota hai, stages of case, case stages, case ke stage, mukadme ke charan, trial stages, hazri mafi, haziri mafi, exemption from appearance, kitni tarikh, हाज़िरी माफी, मुकदमे के चरण
+= g-words, g-help : court words, legal words, legal terms, kanooni shabd, matlab, meaning, vakalatnama, wakalatnama, vakaltnama, peshkar, reader, nakal, certified copy, jirah, cross examination, tankeeh, ijra, ijraay, yathasthiti, status quo, caveat, caviet, decree, वकालतनामा, जिरह, नकल, पेशकार, यथास्थिति, इजराय, कैविएट
+= g-consumer, q-consumer-court : consumer limitation, consumer complaint time, consumer case kab tak, upbhokta kab tak, consumer time limit, consumer calculator
+= g-reply, q-notice-summons : written statement, written statement time, jawab dava, jawabdawa, jawab dawa, javab dava, jawab kab tak, likhit kathan, 30 days reply, 90 days reply, written version, जवाबदावा, लिखित कथन
+= g-interest, a-civil : interest, interest calculator, byaj, byaaj, biyaj, sood, sud, byaj calculator, byaj kitna, byaj ka hisab, 18 percent, 2 percent monthly, udhar ka byaj, ब्याज, सूद
 = g-status, g-help : case status, case stetus, status, stetus, my case, mera case, mera mukadma, next date, next hearing, agli tarikh, agli tareekh, agli taarikh, tarikh kab hai, tareekh kab hai, meri tarikh, tarikh pata karna, case ki tarikh, mukadme ki tarikh, mukadme ki sthiti, case number, cnr, cnr number, ecourts, e courts, ecourt, i court, cause list, causelist, court order copy, order dekhna, order copy, case search, मुकदमे की स्थिति, केस स्टेटस, अगली तारीख, सीएनआर, वाद सूची, ई कोर्ट
 = g-papers, g-help : papers, papers to bring, documents, document list, documents required, kagaz, kagaj, kagzat, kagajat, kaghaz, dastavez, dastavej, kaun se kagaz, kya kya kagaz, kya lana hai, checklist, कागज, कागजात, दस्तावेज, कागज़ात
 = g-urgent, g-help : helpline, help line, helpline number, emergency, urgent, urgent help, turant madad, madad chahiye, madad, help, police number, mahila helpline, women helpline, 112, 181, 1090, 1098, हेल्पलाइन, तुरंत सहायता, मदद

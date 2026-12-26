@@ -1,4 +1,4 @@
-/* Four calculators that work on the page itself: nothing typed is saved or sent. The markup is in tools/calculators.py.
+/* Seven calculators that work on the page itself: nothing typed is saved or sent. The markup is in tools/calculators.py.
 
    1. MUTUAL DIVORCE DATES (articles/mutual-consent-divorce). Sections 13B and 14, Hindu Marriage Act, 1955 (same periods in
       sections 28 and 29, Special Marriage Act, 1954). One year from the marriage and one year of living apart must be complete
@@ -18,7 +18,18 @@
       included (section 12, Limitation Act; India House v. Kishan N. Lalwani, 2002 INSC 558). Nothing is added when the copy
       was applied for after the last date. Family Court: 30 days (Arunoday Singh v. Lee Anne Elton, SLP (C) 10751 of 2021,
       followed in Abhinav Shukla v. Neha Dixit, First Appeal 129 of 2024, Lucknow, 11.07.2024). Victim's appeal: 90 days, 60 in a
-      complaint case (Mast Ram Tiwari, Full Bench, 19.01.2018). SC/ST Act: the bar after 180 days was struck down (Full Bench, 2018). */
+      complaint case (Mast Ram Tiwari, Full Bench, 19.01.2018). SC/ST Act: the bar after 180 days was struck down (Full Bench, 2018).
+   5. LAST DATE FOR A CONSUMER COMPLAINT (legal-calculators). Section 69, Consumer Protection Act, 2019: two years from the cause
+      of action, the day itself left out; delay may be condoned for sufficient cause. Possession not given is treated as a
+      continuing wrong (section 22, Limitation Act; Samruddhi Co-operative Housing Society, (2022) 4 SCC 103, on the occupancy
+      certificate). Commission by the price paid: Jurisdiction Rules, 2021 (50 lakh, 2 crore).
+   6. LAST DATE FOR A WRITTEN STATEMENT (legal-calculators). Civil suit: 30 days, up to 90, Order VIII Rule 1 CPC, directory
+      (Kailash v. Nanhku, (2005) 4 SCC 480; Bharat Kalra v. Raj Kishan Chabra, 2022). Commercial suit: 30, up to 120, mandatory
+      (SCG Contracts, (2019) 12 SCC 210). Consumer: 30 and 15 more, no further, from receipt of the notice with a copy of the
+      complaint (section 38(2)(a) of the 2019 Act; New India Assurance v. Hilli Multipurpose, (2020) 5 SCC 757).
+   7. INTEREST ON MONEY DUE (legal-calculators). Simple interest on actual days, 365 days to the year, the due date left out.
+      A part payment goes first to interest and then to the principal (Meghraj v. Bayabai, (1969) 2 SCC 274; Gurpreet Singh v.
+      Union of India, (2006) 8 SCC 457). Unpaid interest carries no interest. */
 const Calc = (() => {
   const D = 864e5, iso = t => new Date(t).toISOString().slice(0, 10);
   const parse = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); if (!m) return null; const t = Date.UTC(+m[1], m[2] - 1, +m[3]); return iso(t) === s && +m[1] > 1899 && +m[1] < 2100 ? t : null; };
@@ -77,7 +88,17 @@ const Calc = (() => {
     }
     o.last = o.base + o.excl * D; return o;
   };
-  return { D, parse, months, num, divorce, arrears, shares, A, appeal };
+  const consumer = (d, price, today) => d > today ? { err: 'future' } : { last: months(d, 24), forum: !price ? '' : price <= 5e6 ? 'd' : price <= 2e7 ? 's' : 'n' };
+  const R = { c: 90, m: 120, u: 45 };
+  const reply = (k, d, today) => d > today ? { err: 'future' } : { first: d + 30 * D, last: d + R[k] * D, max: R[k] };
+  // a: sum, rate (per cent a year), from, upto, pays: [{ amt, d }]
+  const interest = a => {
+    let p = a.sum, due = 0, total = 0, paid = 0, at = a.from, over = 0;
+    const run = to => { const i = p * a.rate / 100 * (to - at) / D / 365; due += i; total += i; at = to; };
+    a.pays.filter(x => x.amt && x.d <= a.upto).sort((x, y) => x.d - y.d).forEach(x => { run(x.d); paid += x.amt; const i = Math.min(due, x.amt); due -= i; const q = Math.min(p, x.amt - i); p -= q; over += x.amt - i - q; });
+    run(a.upto); return { days: (a.upto - a.from) / D, total, paid, principal: p, due, balance: p + due, over, daily: p * a.rate / 36500 };
+  };
+  return { D, parse, months, num, divorce, arrears, shares, A, appeal, consumer, reply, interest };
 })();
 if (typeof module !== 'undefined') module.exports = Calc;
 if (typeof document !== 'undefined') {
@@ -206,5 +227,48 @@ if (typeof document !== 'undefined') {
     if (o.lateCopy) u.note(t('The copy was applied for after the last date, so its days have not been added here. File at once, with an application explaining the delay.', 'नकल का आवेदन अंतिम तारीख के बाद दिया गया, इसलिए उसके दिन यहाँ नहीं जोड़े गए हैं। तुरंत दायर करें और साथ में देरी का कारण बताने वाला आवेदन दें।'));
     if (past) u.note(t('It can still be filed, with an application to condone the delay. The reason for the delay has to be explained and supported by an affidavit, and the court may or may not accept it.', 'देरी माफ करने के आवेदन के साथ इसे अब भी दायर किया जा सकता है। देरी का कारण शपथपत्र के साथ बताना होगा। न्यायालय उसे स्वीकार कर भी सकता है और नहीं भी।'));
     if (a[4 + L]) u.note(a[4 + L]);
+  });
+
+  const sunday = (u, x) => new Date(x).getUTCDay() === 0 ? '!' + u.t('This is a Sunday. File before it.', 'इस दिन रविवार है। इससे पहले दायर करें।') : '';
+  const left = (u, x) => { const n = Math.round((x - u.today) / Calc.D); return n < 0 ? '!' + u.t('This date has passed.', 'यह तारीख बीत चुकी है।') : n === 0 ? '!' + u.t('This is today.', 'यह तारीख आज ही है।') : n + u.t(n === 1 ? ' day left.' : ' days left.', ' दिन शेष।'); };
+
+  Calc.box('consumer', u => () => {
+    const t = u.t, k = u.f('kind').value, d = u.date('d'), price = Calc.num(u.f('price').value); ['o', 'g', 's', 'r', 'p'].forEach(x => { u.part('h' + x).hidden = x !== (k || 'o'); });
+    if (isNaN(price)) { u.err('price', t('Please write only the price in figures.', 'कृपया केवल अंकों में कीमत लिखें।')); return; }
+    if (!k || !d) return; const o = Calc.consumer(d, price, u.today);
+    if (o.err && k === 'p') { u.note(t('The promised date has not come yet. The two years begin only when possession is not given on that date.', 'तय तारीख अभी नहीं आई है। उस तारीख पर कब्ज़ा न मिलने पर ही दो वर्ष शुरू होते हैं।')); return; }
+    if (o.err) { u.err('d', t('This date cannot be after today.', 'यह तारीख आज के बाद की नहीं हो सकती।')); return; }
+    const past = u.today > o.last;
+    u.card(t('File the complaint on or before', 'परिवाद इस तारीख तक दायर करें'), u.long(o.last), [t('Two years. Section 69, Consumer Protection Act, 2019.', 'दो वर्ष। धारा 69, उपभोक्ता संरक्षण अधिनियम, 2019।'), sunday(u, o.last), left(u, o.last)], true);
+    if (k === 'p') u.note(t('As long as possession is not given, the wrong is treated as continuing, so a complaint after this date is usually still in time. Once possession is taken, or the money is refunded, this no longer helps. It is safer to file within the date shown.', 'जब तक कब्ज़ा नहीं मिलता, इसे जारी रहने वाली चूक माना जाता है। इसलिए इस तारीख के बाद का परिवाद भी प्रायः समय के भीतर माना जाता है। कब्ज़ा ले लेने या पैसा वापस मिल जाने के बाद यह आधार नहीं रहता। दिखाई गई तारीख के भीतर दायर करना अधिक सुरक्षित है।'));
+    else if (past) u.note(t('It can still be filed, with an application explaining the delay. The Commission will take it up only if it finds the reason sufficient, and it has to record its reasons.', 'देरी का कारण बताने वाले आवेदन के साथ इसे अब भी दायर किया जा सकता है। आयोग कारण पर्याप्त पाए, तभी इसे सुनेगा, और उसे अपने कारण लिखने होते हैं।'));
+    if (o.forum) u.card(t('Goes to', 'कहाँ जाएगा'), { d: t('District Consumer Commission', 'जिला उपभोक्ता आयोग'), s: t('State Consumer Commission', 'राज्य उपभोक्ता आयोग'), n: t('National Consumer Commission', 'राष्ट्रीय उपभोक्ता आयोग') }[o.forum], [{ d: t('Price paid up to ₹50 lakh.', 'चुकाई गई कीमत ₹50 लाख तक।'), s: t('Price paid above ₹50 lakh and up to ₹2 crore.', 'चुकाई गई कीमत ₹50 लाख से अधिक और ₹2 करोड़ तक।'), n: t('Price paid above ₹2 crore.', 'चुकाई गई कीमत ₹2 करोड़ से अधिक।') }[o.forum], t('It can be filed where you live or work.', 'इसे वहाँ दायर किया जा सकता है जहाँ आप रहते या काम करते हैं।')]);
+  });
+
+  Calc.box('reply', u => () => {
+    const t = u.t, k = u.f('kind').value, d = u.date('d'); if (!k || !d) return; const o = Calc.reply(k, d, u.today);
+    if (o.err) { u.err('d', t('This date cannot be after today.', 'यह तारीख आज के बाद की नहीं हो सकती।')); return; }
+    u.card(t('File the written statement on or before', 'लिखित कथन इस तारीख तक दाखिल करें'), u.long(o.first), [t('30 days from the day you received it.', 'मिलने के दिन से 30 दिन।'), sunday(u, o.first), left(u, o.first)], true);
+    u.card(t('With the leave of the court, up to', 'न्यायालय की अनुमति से, इस तारीख तक').replace(k === 'u' ? t('the court', 'न्यायालय') : '\u0000', t('the Commission', 'आयोग')), u.long(o.last), [o.max + t(' days in all. ', ' दिन कुल। ') + { c: t('Order VIII Rule 1, Code of Civil Procedure.', 'आदेश 8 नियम 1, सिविल प्रक्रिया संहिता।'), m: t('Order VIII Rule 1, as it applies to commercial suits.', 'आदेश 8 नियम 1, जैसा वाणिज्यिक वादों पर लागू है।'), u: t('Section 38, Consumer Protection Act, 2019.', 'धारा 38, उपभोक्ता संरक्षण अधिनियम, 2019।') }[k], u.today > o.first ? left(u, o.last) : '']);
+    if (u.today > o.first || k !== 'u') u.note({ c: t('After 30 days the reason for the delay has to be explained. After 90 days the court may still accept it, but only in an exceptional case (Kailash v. Nanhku, 2005).', '30 दिन के बाद देरी का कारण बताना होता है। 90 दिन के बाद भी न्यायालय उसे स्वीकार कर सकता है, पर केवल असाधारण मामले में (कैलाश बनाम नन्हकू, 2005)।'), m: t('After 120 days the right is lost and the court cannot extend the time (SCG Contracts v. K.S. Chamankar, 2019). For the days after the first 30, costs may be ordered.', '120 दिन के बाद यह अधिकार समाप्त हो जाता है और न्यायालय समय नहीं बढ़ा सकता (एससीजी कॉन्ट्रैक्ट्स बनाम के.एस. चमनकर, 2019)। पहले 30 दिन के बाद के लिए खर्चा देने का आदेश हो सकता है।'), u: '' }[k] || t('Ask for the extra 15 days before the 30 days are over.', '30 दिन पूरे होने से पहले अतिरिक्त 15 दिन की माँग करें।'));
+    if (k === 'u') u.note(t('After 45 days the Commission has no power to accept it (New India Assurance v. Hilli Multipurpose, 2020). The days run from receipt of the notice with a copy of the complaint. If the copy did not come with it, say so in writing at once.', '45 दिन के बाद उसे स्वीकार करने की शक्ति आयोग को नहीं है (न्यू इंडिया एश्योरेंस बनाम हिल्ली मल्टीपर्पज़, 2020)। दिन परिवाद की प्रति सहित नोटिस मिलने से गिने जाते हैं। प्रति साथ न आई हो, तो तुरंत लिखित में बताएँ।'));
+    if (u.today > o.last && k === 'c') u.note(t('File it at once, with an application to condone the delay and an affidavit.', 'देरी माफ करने के आवेदन और शपथपत्र के साथ इसे तुरंत दाखिल करें।'));
+  });
+
+  Calc.box('interest', u => () => {
+    const t = u.t, v = k => Calc.num(u.f(k).value), from = u.date('from'), upto = u.date('upto') || u.today, F = ['sum', 'rate', 'a0', 'a1', 'a2', 'a3'];
+    for (let i = 1; i < 4; i++) u.part('p' + i).hidden = !(v('a' + (i - 1)) && u.date('d' + (i - 1))) && !u.f('a' + i).value;
+    const bad = F.filter(k => isNaN(v(k))); if (bad.length) { bad.forEach(k => u.err(k, t('Please write only figures.', 'कृपया केवल अंक लिखें।'))); return; }
+    if (from && from > upto) { u.err('upto', t('This date is before the money became due. Please check both dates.', 'यह तारीख रकम बकाया होने से पहले की है। कृपया दोनों तारीखें जाँच लें।')); return; }
+    if (!v('sum') || !v('rate') || !from) return;
+    const pays = []; let stop = false;
+    for (let i = 0; i < 4; i++) { const amt = v('a' + i), d = u.date('d' + i); if (!amt) continue; if (!d) { u.err('d' + i, t('Give the date of this payment.', 'इस भुगतान की तारीख भरें।')); stop = true; } else if (d < from) { u.err('d' + i, t('This is before the money became due. Take it off the amount due instead.', 'यह रकम बकाया होने से पहले की है। इसे ऊपर की बकाया रकम में से घटा दें।')); stop = true; } else if (d > upto) { u.err('d' + i, t('This is after the date up to which you are calculating.', 'यह उस तारीख के बाद की है, जिस तक का हिसाब हो रहा है।')); stop = true; } else pays.push({ amt, d }); }
+    if (stop) return;
+    const yearly = v('rate') * (u.f('per').value === 'm' ? 12 : 1), o = Calc.interest({ sum: v('sum'), rate: yearly, from, upto, pays });
+    u.card(t('Interest up to ', 'ब्याज, ') + u.day(upto) + t('', ' तक'), u.rs(o.total), [o.days + ' ' + t(o.days === 1 ? 'day' : 'days', 'दिन') + t(' at ', ', ') + Math.round(yearly * 100) / 100 + t('% a year.', '% वार्षिक की दर से।')]);
+    if (o.over > .5) { u.note(t('Everything has been paid by these payments. Paid in excess: ', 'इन भुगतानों से पूरी रकम चुक गई है। अधिक भुगतान: ') + u.rs(o.over) + t('.', '।')); return; }
+    u.card(t('Total due', 'कुल देय'), u.rs(o.balance), [t('Principal ', 'मूलधन ') + u.rs(o.principal) + t(' and interest ', ' और ब्याज ') + u.rs(o.due) + t('.', '।'), o.principal > .5 ? t('Interest for each further day: ', 'आगे के हर दिन का ब्याज: ') + u.rs(o.daily) + t('.', '।') : ''], true);
+    if (pays.length) u.note(t('Each payment has been set first against the interest due on that day and then against the principal. This is the ordinary rule when nothing else was agreed.', 'हर भुगतान पहले उस दिन तक के ब्याज में और फिर मूलधन में घटाया गया है। कुछ और तय न हुआ हो, तो सामान्य नियम यही है।'));
+    if (yearly > 24) u.note(t('This rate is above 24 per cent a year. A court may not allow it in full.', 'यह दर 24 प्रतिशत वार्षिक से अधिक है। हो सकता है न्यायालय इसे पूरा न दे।'));
   });
 }

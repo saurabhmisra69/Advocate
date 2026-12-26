@@ -11,7 +11,7 @@ CSS = ('<style>.cdc{margin:1.6em 0;padding:clamp(16px,3vw,26px);background:#fff;
 def block(name, l, page=False):
     """name of the box, language (en or hi), page: true on a built page, where the appeal box has its own place"""
     t = lambda e, h: h if l == 'hi' else e
-    pre = {'divorce': 'qd', 'arrears': 'qm', 'shares': 'qs', 'ipc': 'qi', 'appeal': 'qa'}[name]
+    pre = {'divorce': 'qd', 'arrears': 'qm', 'shares': 'qs', 'ipc': 'qi', 'appeal': 'qa', 'consumer': 'qc', 'reply': 'qr', 'interest': 'qn'}[name]
     out = lambda k: f'<div class="cdo" data-k="{k}" aria-live="polite"></div>'
     def lab(k, text, hint, attr=''):
         return (f'<label for="{pre}-{k}"{attr}>{text}</label>' + (f'<p class="cdh" id="{pre}-{k}h">{hint}</p>' if hint else ''), f' aria-describedby="{pre}-{k}h"' if hint else '')
@@ -63,6 +63,31 @@ def block(name, l, page=False):
            + f'<label for="qi-q"><span data-p="lo">{t("IPC section", "आईपीसी की धारा")}</span><span data-p="ln" hidden>{t("BNS section", "बीएनएस की धारा")}</span></label><input type="text" id="qi-q" data-f="q" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="{t("420", "420")}">' + out('q')
            + date('d', t('Date of the incident (if you wish)', 'घटना की तारीख (यदि चाहें)'), t('It decides which of the two laws applies.', 'इसी से तय होता है कि कौन-सा कानून लगेगा।')) + out('end'))
         n = safe + t('A section shown here is the one that took the place of the old one. The wording or the punishment may have changed, so read the new section also.', 'यहाँ वह धारा दिखती है जिसने पुरानी धारा का स्थान लिया। शब्द या सजा बदली हो सकती है, इसलिए नई धारा भी पढ़ लें।')
+    elif name == 'consumer':
+        aid, h = 'consumer', t('Last date for a consumer complaint', 'उपभोक्ता परिवाद की अंतिम तारीख')
+        p = t('Choose the matter and give the date from which it arose.', 'मामला चुनें और वह तारीख भरें जब वह उत्पन्न हुआ।')
+        b = (sel('kind', t('What is the complaint about?', 'शिकायत किस बारे में है?'), [('', t('Choose', 'चुनें')), ('g', t('Defective goods', 'खराब सामान')), ('s', t('Poor or negligent service', 'खराब सेवा या लापरवाही')), ('r', t('Claim or refund refused', 'दावा या पैसे की वापसी नामंज़ूर')), ('p', t('Flat or plot not handed over', 'फ्लैट या प्लॉट का कब्ज़ा नहीं मिला'))])
+           + '<label for="qc-d">' + ''.join(f'<span data-p="h{k}"{"" if k == "o" else " hidden"}>{x}</span>' for k, x in (('o', t('Date on which it happened', 'यह किस तारीख को हुआ')), ('g', t('Date on which the defect came out', 'खराबी किस तारीख को सामने आई')), ('s', t('Date of the service or negligence', 'सेवा या लापरवाही की तारीख')), ('r', t('Date of the letter or message refusing it', 'नामंज़ूरी के पत्र या संदेश की तारीख')), ('p', t('Date of possession promised in the agreement', 'अनुबंध में कब्ज़ा देने की तारीख')))) + f'</label><p class="cdh" id="qc-dh">{t("If more than one date is possible, give the earliest. It is the safer one.", "एक से अधिक तारीखें हो सकती हों, तो सबसे पहली भरें। वही सुरक्षित है।")}</p><input type="date" id="qc-d" data-f="d" autocomplete="off" aria-describedby="qc-dh">' + out('d')
+           + amt('price', t('Price paid, in rupees (if you wish)', 'चुकाई गई कीमत, रुपये में (यदि चाहें)'), t('The price of the goods or service, not the compensation you want.', 'सामान या सेवा की कीमत, न कि वह मुआवज़ा जो आप चाहते हैं।')) + out('end'))
+        n = safe + t('The dates are for guidance and are not legal advice. A complaint, reminder or legal notice to the company does not by itself extend the two years.', 'ये तारीखें केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं। कंपनी को शिकायत, याद-पत्र या कानूनी नोटिस भेजने से दो वर्ष की अवधि अपने आप नहीं बढ़ती।')
+    elif name == 'reply':
+        aid, h = 'reply', t('Last date for a written statement', 'लिखित कथन (जवाब) की अंतिम तारीख')
+        p = t('For the person against whom the case has been filed.', 'उस व्यक्ति के लिए, जिसके विरुद्ध मुकदमा दायर हुआ है।')
+        b = (sel('kind', t('Where is the case?', 'मुकदमा कहाँ है?'), [('', t('Choose', 'चुनें')), ('c', t('Civil Court', 'दीवानी न्यायालय')), ('m', t('Commercial Court', 'वाणिज्यिक न्यायालय')), ('u', t('Consumer Commission', 'उपभोक्ता आयोग'))])
+           + date('d', t('Date you received the summons or notice', 'समन या नोटिस मिलने की तारीख'), t('Along with the copy of the plaint or complaint.', 'वादपत्र या परिवाद की प्रति के साथ।')) + out('end'))
+        n = [t('In a Family Court, Rent Authority or RERA case, go by the date and the time given in the notice.', 'परिवार न्यायालय, किराया प्राधिकारी या रेरा के मामले में नोटिस में दी गई तारीख और समय के अनुसार चलें।'),
+             t('You must also appear on the date written in the summons, even if the written statement is not ready. ', 'लिखित कथन तैयार न हो, तब भी समन में लिखी तारीख पर उपस्थित होना है। ') + safe + t('The dates are for guidance and are not legal advice.', 'ये तारीखें केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं।')]
+    elif name == 'interest':
+        aid, h = 'interest', t('Interest on money due', 'बकाया रकम पर ब्याज')
+        p = t('Simple interest on a loan, bill or other sum due to you.', 'उधार, बिल या किसी और बकाया रकम पर साधारण ब्याज।')
+        two = lambda *x: '<div class="two">' + ''.join(f'<div>{y}</div>' for y in x) + '</div>'
+        b = (amt('sum', t('Amount due, in rupees', 'बकाया रकम, रुपये में'), '', '100000')
+           + two(amt('rate', t('Rate of interest (%)', 'ब्याज की दर (%)'), '', '12').replace('inputmode="numeric"', 'inputmode="decimal"'), sel('per', t('Rate is for', 'दर किसकी है'), [('y', t('One year', 'एक वर्ष')), ('m', t('One month', 'एक महीना'))]))
+           + date('from', t('Due from which date?', 'किस तारीख से बकाया है?'), t('The day on which the money should have been paid.', 'जिस दिन रकम मिल जानी चाहिए थी।'))
+           + date('upto', t('Calculate up to', 'किस तारीख तक का हिसाब'), t('If left blank, up to today.', 'खाली छोड़ने पर आज तक।'))
+           + ''.join(f'<fieldset data-p="p{i}"{" hidden" if i else ""}><legend>{x}</legend>' + two(amt(f'a{i}', t('Amount', 'रकम')), date(f'd{i}', t('Date', 'तारीख'))) + '</fieldset>' for i, x in enumerate((t('Part payment received, if any', 'बीच में मिला भुगतान, यदि हो'), t('Second part payment', 'दूसरा भुगतान'), t('Third part payment', 'तीसरा भुगतान'), t('Fourth part payment', 'चौथा भुगतान')))) + out('end'))
+        n = [t('This is only the arithmetic. The rate written in the agreement is the one to use. Where nothing is written, the court decides whether interest is payable and at what rate, and it can reduce a rate that is too high.', 'यह केवल गणित है। अनुबंध में लिखी दर ही भरें। दर न लिखी हो, तो ब्याज मिलेगा या नहीं और किस दर से, यह न्यायालय तय करता है। बहुत ऊँची दर को वह घटा भी सकता है।'),
+             t('For a cheque or promissory note that mentions no rate, section 80 of the Negotiable Instruments Act gives 18 per cent a year. After a decree, interest is ordinarily not more than 6 per cent a year, except in commercial matters (section 34, Code of Civil Procedure). ', 'जिस चेक या प्रोनोट में दर न लिखी हो, उस पर परक्राम्य लिखत अधिनियम की धारा 80 में 18 प्रतिशत वार्षिक ब्याज है। डिक्री के बाद ब्याज सामान्यतः 6 प्रतिशत वार्षिक से अधिक नहीं होता, वाणिज्यिक मामलों को छोड़कर (धारा 34, सिविल प्रक्रिया संहिता)। ') + safe + t('The figures are for guidance and are not legal advice.', 'ये आँकड़े केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं।')]
     else:
         aid, h = 'appeal', t('Last date for appeal or revision', 'अपील या निगरानी की अंतिम तारीख')
         p = t('Choose the order and give its date.', 'आदेश चुनें और उसकी तारीख भरें।')
@@ -76,7 +101,8 @@ def block(name, l, page=False):
            + '<div data-p="copy">' + date('ap', t('Certified copy applied for on (if applied)', 'प्रमाणित प्रति (नकल) का आवेदन कब दिया (यदि दिया हो)')) + date('rd', t('Copy ready on', 'नकल कब तैयार हुई'), t('Both dates are on the back or the last page of the copy.', 'दोनों तारीखें नकल के पीछे या अंतिम पृष्ठ पर लिखी होती हैं।')) + '</div>' + out('end'))
         n = [t('Do not leave it for the last day. Court holidays are not taken into account here, except Sundays.', 'इसे अंतिम दिन के लिए न छोड़ें। रविवार को छोड़कर न्यायालय की छुट्टियाँ यहाँ नहीं देखी गई हैं।'),
              safe + t('The dates are for guidance and are not legal advice. Some special laws have their own periods. Have the date checked against the order and the certified copy.', 'ये तारीखें केवल मार्गदर्शन के लिए हैं, विधिक राय नहीं। कुछ विशेष कानूनों में अलग अवधि है। तारीख को आदेश और प्रमाणित प्रति से जँचवा लें।')]
-    more = '' if name == 'appeal' else f'<p class="cdn"><a href="/legal-calculators/{"hi/" if l == "hi" else ""}">{t("All legal calculators", "सभी कानूनी कैलकुलेटर")}</a></p>'
+    here = name in ('appeal', 'consumer', 'reply', 'interest')
+    more = '' if here else f'<p class="cdn"><a href="/legal-calculators/{"hi/" if l == "hi" else ""}">{t("All legal calculators", "सभी कानूनी कैलकुलेटर")}</a></p>'
     n = ''.join(f'<p class="cdn">{x}</p>' for x in ([n] if isinstance(n, str) else n))
-    tag = 'h2' if name == 'appeal' else 'h3'
-    return f'{CSS}<section class="cdc cqc" id="{aid}" data-c="{name}" hidden aria-labelledby="{pre}-t"><{tag} id="{pre}-t">{h}</{tag}><p>{p}</p>{b}<button type="button" class="cqr">{t("Clear", "साफ़ करें")}</button>{n}{more}</section>'
+    tag = 'h2' if here else 'h3'
+    return f'{"" if here and name != "appeal" else CSS}<section class="cdc cqc" id="{aid}" data-c="{name}" hidden aria-labelledby="{pre}-t"><{tag} id="{pre}-t">{h}</{tag}><p>{p}</p>{b}<button type="button" class="cqr">{t("Clear", "साफ़ करें")}</button>{n}{more}</section>'

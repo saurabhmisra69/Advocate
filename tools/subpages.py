@@ -85,7 +85,11 @@ CALC = {
   'Answer a few questions about the family of a Hindu man who left no will, and see the share of each heir.',
   'जिस हिंदू पुरुष ने वसीयत नहीं छोड़ी, उसके परिवार के बारे में कुछ प्रश्नों के उत्तर दें और हर वारिस का हिस्सा देखें।',
   [('The widow, the mother and each son and daughter take one equal share. A married daughter counts like the others. If a son or daughter died earlier, that branch takes the one share that would have come to him or her. The father, and then the brothers and sisters, come in only when there is no heir of the first class (sections 8 to 11, Hindu Succession Act, 1956).',
-    'विधवा, माता और हर पुत्र तथा पुत्री को एक-एक बराबर हिस्सा मिलता है। विवाहित पुत्री भी बाकी की तरह गिनी जाती है। किसी पुत्र या पुत्री की मृत्यु पहले हो चुकी हो, तो उसका एक हिस्सा उसकी शाखा को जाता है। पिता, और उनके बाद भाई-बहन, तभी आते हैं जब पहली श्रेणी का कोई वारिस न हो (धारा 8 से 11, हिंदू उत्तराधिकार अधिनियम, 1956)।')],
+    'विधवा, माता और हर पुत्र तथा पुत्री को एक-एक बराबर हिस्सा मिलता है। विवाहित पुत्री भी बाकी की तरह गिनी जाती है। किसी पुत्र या पुत्री की मृत्यु पहले हो चुकी हो, तो उसका एक हिस्सा उसकी शाखा को जाता है। पिता, और उनके बाद भाई-बहन, तभी आते हैं जब पहली श्रेणी का कोई वारिस न हो (धारा 8 से 11, हिंदू उत्तराधिकार अधिनियम, 1956)।'),
+   ('Suppose a man leaves his widow, his mother, two sons and a married daughter. There are five shares, and each of them takes one-fifth. If one of the sons had died earlier, leaving a widow and two children, those three divide his one-fifth among themselves and get one-fifteenth each. The others still take one-fifth.',
+    'मान लीजिए किसी व्यक्ति के पीछे उसकी विधवा, माता, दो पुत्र और एक विवाहित पुत्री हैं। हिस्से पाँच होंगे और हर एक को पाँचवाँ हिस्सा मिलेगा। यदि एक पुत्र की मृत्यु पहले हो चुकी हो और उसकी विधवा और दो बच्चे हों, तो वे तीनों उसका पाँचवाँ हिस्सा आपस में बाँटेंगे और हर एक को पंद्रहवाँ हिस्सा मिलेगा। बाकी सबका हिस्सा पाँचवाँ ही रहेगा।'),
+   ('Before you use the figures, make a list of everything he owned and see how each item came to him. Property he bought himself is divided as shown here. For ancestral property, his own share in it has to be found first. Keep the death certificate, the title papers and the names of all the heirs together, as they will be needed for mutation and in any partition.',
+    'हिस्से निकालने से पहले उनकी सारी संपत्ति की सूची बनाएँ और देखें कि कौन-सी संपत्ति उन्हें कैसे मिली। जो संपत्ति उन्होंने स्वयं खरीदी थी, वह यहाँ बताए ढंग से बँटती है। पैतृक संपत्ति में पहले उनका अपना हिस्सा निकालना होता है। मृत्यु प्रमाणपत्र, स्वामित्व के कागज और सभी वारिसों के नाम एक साथ रखें, क्योंकि नामांतरण और बँटवारे में इनकी ज़रूरत पड़ेगी।')],
   'property-without-a-will-daughters-share', ['q-no-will', 'q-married-daughter']),
  'consumer': ('consumer-complaint-last-date', 'Consumer Complaint: Last Date Calculator',
   'Last date for a consumer complaint: two years from the cause of action, and whether it goes to the District, State or National Commission.',
@@ -149,6 +153,49 @@ FAQ = {
  'q-notice-summons': ('received-legal-notice-or-summons', 'Received a Legal Notice or Summons: What to Do', 'कानूनी नोटिस या समन मिले तो क्या करें', 'reply'),
 }
 
+# The short answer shown on the FAQ page (en, hi). The full answer stays on the question's own page, and is written in tools/site.html.
+# It is also the description for Google where the first sentences of the full answer do not fit. Keep each under 165 letters.
+SHORT = {
+ 'q-fir-refused': ('Send a written complaint to the Superintendent of Police, or to the DCP in Lucknow. If that brings no result, apply to the Magistrate with an affidavit.',
+  'लिखित शिकायत पुलिस अधीक्षक को भेजें, लखनऊ में डीसीपी को। उससे भी काम न बने तो शपथपत्र के साथ मजिस्ट्रेट को प्रार्थनापत्र दें।'),
+ 'q-arrest-rights': ('He must be given the grounds of arrest in writing, may meet an advocate of his choice, and must be produced before a Magistrate within 24 hours.',
+  'गिरफ्तारी के आधार उसे लिखित में मिलने चाहिए। वह अपनी पसंद के अधिवक्ता से मिल सकता है और 24 घंटे में मजिस्ट्रेट के सामने पेश होना चाहिए।'),
+ 'q-bail-types': ('Anticipatory bail is sought before arrest and regular bail after arrest or surrender. The Court of Session is usually approached first for anticipatory bail.',
+  'अग्रिम जमानत गिरफ्तारी से पहले और नियमित जमानत गिरफ्तारी या आत्मसमर्पण के बाद माँगी जाती है। अग्रिम जमानत के लिए प्रायः पहले सत्र न्यायालय जाते हैं।'),
+ 'q-default-bail': ('An accused in custody can ask for bail if the charge sheet is not filed in 60 days, or 90 in graver offences. He must apply before it is filed.',
+  'आरोपपत्र 60 दिन में, या गंभीर अपराधों में 90 दिन में, न आए तो हिरासत में बंद अभियुक्त जमानत माँग सकता है। आवेदन आरोपपत्र आने से पहले देना होता है।'),
+ 'q-quashing': ('Yes, by the Hon\'ble High Court or the Hon\'ble Supreme Court, where the allegations make out no offence or the case is an abuse of the process of the court.',
+  'हाँ, माननीय उच्च न्यायालय या माननीय उच्चतम न्यायालय से, जब आरोपों से कोई अपराध न बनता हो या मुकदमा न्यायालय की प्रक्रिया का दुरुपयोग हो।'),
+ 'q-mutual-divorce': ('For Hindus, one year of living apart before filing and then a wait of six months, which the family court can waive in a fit case.',
+  'हिंदुओं में याचिका से पहले एक वर्ष अलग रहना और फिर छह माह की प्रतीक्षा। उचित मामले में परिवार न्यायालय छह माह की छूट दे सकता है।'),
+ 'q-maintenance-amount': ('There is no fixed percentage. The court looks at the income, property and needs of both sides and at the standard of living in the marriage.',
+  'कोई निश्चित प्रतिशत नहीं है। न्यायालय दोनों पक्षों की आय, संपत्ति और ज़रूरतें तथा विवाह के समय का रहन-सहन देखता है।'),
+ 'q-498a-family': ('Not as a matter of course. The police must ordinarily begin with a notice and may arrest only for reasons recorded in writing.',
+  'ऐसा अपने आप नहीं होता। पुलिस को सामान्यतः पहले नोटिस देना होता है और गिरफ्तारी केवल लिखित कारणों पर हो सकती है।'),
+ 'q-custody': ('The court decides by the welfare of the child and not by the rights of the parents. A child below five years ordinarily stays with the mother.',
+  'न्यायालय माता-पिता के अधिकार से नहीं, बच्चे के हित से निर्णय करता है। पाँच वर्ष से छोटा बच्चा सामान्यतः माँ के पास रहता है।'),
+ 'q-wife-turned-out': ('Not without following the law. A wife has a right to live in the shared household even if she has no share in its ownership.',
+  'कानूनी प्रक्रिया के बिना नहीं। पत्नी को साझी गृहस्थी में रहने का अधिकार है, चाहे उस घर में उसका मालिकाना हिस्सा न हो।'),
+ 'q-no-will': ('His widow, sons, daughters and mother inherit together in equal shares. Most farm land in Uttar Pradesh goes by the Revenue Code instead.',
+  'उसकी विधवा, पुत्रों, पुत्रियों और माँ को बराबर हिस्सा मिलता है। उत्तर प्रदेश की अधिकतर कृषि भूमि राजस्व संहिता के अनुसार जाती है।'),
+ 'q-married-daughter': ('Yes, in his house, plots and other property she has the same right as a son. Farm land in Uttar Pradesh follows a different rule.',
+  'हाँ, मकान, प्लॉट और अन्य संपत्ति में उसका अधिकार पुत्र के बराबर है। उत्तर प्रदेश की कृषि भूमि का नियम अलग है।'),
+ 'q-unregistered-will': ('Yes. Registration is optional. The maker must be of sound mind and must sign the will, and two witnesses must attest it.',
+  'हाँ। पंजीकरण वैकल्पिक है। वसीयत करने वाला स्वस्थचित्त हो और हस्ताक्षर करे, और दो गवाह उसे सत्यापित करें।'),
+ 'q-tenant': ('In towns and cities of Uttar Pradesh he can apply to the Rent Authority. He must not cut the water or electricity or put his own lock.',
+  'उत्तर प्रदेश के नगरों में वह किराया प्राधिकरण को आवेदन दे सकता है। वह पानी या बिजली नहीं काट सकता और अपना ताला नहीं लगा सकता।'),
+ 'q-adverse-possession': ('Not by living there alone. He must have held it openly and continuously for 12 years as his own, against the true owner.',
+  'केवल रहने से नहीं। उसका कब्ज़ा 12 वर्ष तक खुला और लगातार, और असली मालिक के विरुद्ध अपना मानकर, रहा हो।'),
+ 'q-cheque-time': ('The notice goes within 30 days of the bank\'s information, the drawer has 15 days to pay, and the complaint is filed within one month after that.',
+  'बैंक की सूचना से 30 दिन में नोटिस, चेक देने वाले को भुगतान के लिए 15 दिन, और उसके बाद एक माह के भीतर परिवाद।'),
+ 'q-consumer-court': ('It depends on the price paid: up to ₹50 lakh the District Commission, up to ₹2 crore the State Commission, and above that the National Commission.',
+  'यह चुकाई गई कीमत पर निर्भर है: ₹50 लाख तक जिला आयोग, ₹2 करोड़ तक राज्य आयोग और उससे ऊपर राष्ट्रीय आयोग।'),
+ 'q-builder-delay': ('The buyer may ask for his money back with interest, or keep the flat and claim interest for the delay. The complaint is made to UP RERA.',
+  'खरीदार ब्याज सहित पैसा वापस माँग सकता है, या फ्लैट रखकर देरी का ब्याज माँग सकता है। शिकायत यूपी रेरा में की जाती है।'),
+ 'q-notice-summons': ('Note the date you received it and keep the envelope. Answer an advocate\'s notice within its time, and never miss the date given in a summons.',
+  'मिलने की तारीख लिख लें और लिफाफा रखें। अधिवक्ता के नोटिस का उत्तर समय के भीतर दें और समन की तारीख कभी न छोड़ें।'),
+}
+
 KEY = {**{n: 'calc' + n for n in CALC}, **{q: 'faq' + q[2:].replace('-', '').replace('498a', 'fam') for q in FAQ}}   # names used by build.py
 PARENT = {**{KEY[n]: 'calculators' for n in CALC}, **{KEY[q]: 'faq' for q in FAQ}}
 url_calc = lambda n: f'/legal-calculators/{CALC[n][0]}/'
@@ -172,7 +219,7 @@ def make(P, N, H, faq_html, art, ipc):
     top = lambda u, en, hi: STYLE + '<div class="band"><div class="in own"><p class="trail">' + link(u, en, hi) + '</p>'
     qlink = lambda q: link(url_faq(q), qs[q][0], qs[q][1])
     for n, (a, te, de, th, dh, h, hh, i, ih, how, article, faqs) in CALC.items():
-        P[KEY[n]] = ('legal-calculators/' + a, te + N, de, th + H, dh)
+        P[KEY[n]] = ('legal-calculators/' + a, te + ' | Saurabh Misra', de, th + ' | सौरभ मिश्रा', dh)
         b = top('/legal-calculators/', 'All legal calculators', 'सभी कानूनी कैलकुलेटर') + el('h1', h, hh) + el('p', i, ih) + f'<!--calc:{n}--><!--/calc-->' + el('h2', 'About this calculator' if n == 'ipc' else 'How it is counted' if n != 'shares' else 'How the shares are worked out', 'इस कैलकुलेटर के बारे में' if n == 'ipc' else 'गिनती कैसे होती है' if n != 'shares' else 'हिस्से कैसे निकलते हैं')
         for x, y in how:
             if x == '{TABLE}':
@@ -185,13 +232,13 @@ def make(P, N, H, faq_html, art, ipc):
     for q, (a, te, th, c) in FAQ.items():
         en, hi, ans = qs[q]
         m = re.match(r'<p data-hi="([^"]*)">(.*?)</p>', ans, re.S)
-        def short(t, stop):
+        def short(t, stop, own):
             t = html.unescape(re.sub('<[^>]+>', '', t)); r = ''
             for s in re.split(r'(?<=[%s]) ' % stop, t):
                 if r and len(r) + len(s) > 158: break
                 r = (r + ' ' + s).strip()
-            return r if 90 < len(r) < 175 else t[:155].rsplit(' ', 1)[0].rstrip(',;') + '…'
-        P[KEY[q]] = ('faq/' + a, te + N, short(m.group(2), '.?'), th + H, short(html.unescape(m.group(1)), '।?'))
+            return r if 90 < len(r) < 175 else own
+        P[KEY[q]] = ('faq/' + a, te + ' | Saurabh Misra', short(m.group(2), '.?', SHORT[q][0]), th + ' | सौरभ मिश्रा', short(html.unescape(m.group(1)), '।?', SHORT[q][1]))
         b = top('/faq/', 'All common questions', 'सभी सामान्य प्रश्न') + el('h1', en, hi) + ans
         if c: b += el('h2', 'Work it out', 'स्वयं निकालें') + lis([link(url_calc(c), CALC[c][5], CALC[c][6])])
         b += el('h2', 'Related questions', 'मिलते-जुलते प्रश्न') + lis([qlink(x) for x in qs if x != q and (group[x] == group[q] or (len(re.findall('<details', secs[group[q]])) == 1 and x in ('q-cheque-time', 'q-tenant')))])

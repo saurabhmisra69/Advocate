@@ -183,8 +183,9 @@ for k in sorted(os.listdir('articles')):
 heads.pop('hi', None)
 ipc = dict(re.findall(r'^([0-9A-Z]+)\|([^|\n]*)\|', rd('ipc-bns.js').split('const IPC = `')[1].split('`')[0], re.M))
 subs, _ = subpages.make(P, N, H, part['faq'], heads, ipc); part.update(subs)
-# On the FAQ page every answer carries a link to its own page.
-part['faq'] = re.sub(r'(<details id="([^"]+)">.*?)(</details>)', lambda m: m.group(1) + '<p class="fa">' + subpages.link(subpages.url_faq(m.group(2)), 'Open this answer on its own page', 'यह उत्तर अलग पृष्ठ पर खोलें') + '</p>' + m.group(3), part['faq'], flags=re.S)
+# The FAQ page shows the short answer of tools/subpages.py. The full answer is on the question's own page, linked under it.
+part['faq'] = re.sub(r'(<details id="([^"]+)">\s*<summary[^>]*>.*?</summary>)\s*<p data-hi="[^"]*">.*?</p>', lambda m: m.group(1) + subpages.el('p', *subpages.SHORT[m.group(2)]), part['faq'], flags=re.S)
+part['faq'] = re.sub(r'(<details id="([^"]+)">.*?)(</details>)', lambda m: m.group(1) + '<p class="fa">' + subpages.link(subpages.url_faq(m.group(2)), 'Read the full answer', 'पूरा उत्तर पढ़ें') + '</p>' + m.group(3), part['faq'], flags=re.S)
 assert list(sorted(part)) == list(sorted(P)), set(part) ^ set(P)
 
 # The search on Home and Articles: items from the article cards and the FAQ, words from tools/search-words.txt.

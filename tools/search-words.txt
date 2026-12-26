@@ -35,7 +35,7 @@
 + g-words | help#words | Court words in plain language | न्यायालय के शब्द, सरल भाषा में | Vakalatnama, stay, summons, decree and others | वकालतनामा, स्टे, समन, डिक्री और अन्य
 + g-consumer | calculators#consumer | Last date for a consumer complaint | उपभोक्ता परिवाद की अंतिम तारीख | Two years, and the right Commission | दो वर्ष, और सही आयोग
 + g-reply | calculators#reply | Last date for a written statement | लिखित कथन (जवाब) की अंतिम तारीख | Civil, commercial and consumer cases | दीवानी, वाणिज्यिक और उपभोक्ता मामले
-+ g-interest | calculators#interest | Interest on money due | बकाया रकम पर ब्याज | Simple interest, with part payments | साधारण ब्याज, बीच के भुगतान सहित
++ g-interest | calculators#interest | Interest on money due | बकाया रकम पर ब्याज | Simple and compound interest, with the formula | साधारण और चक्रवृद्धि ब्याज, सूत्र सहित
 + g-aid | help#urgent | Free legal aid | निःशुल्क विधिक सहायता | Who can have an advocate at State expense | किसे राज्य के खर्च पर अधिवक्ता मिल सकता है
 + g-calc | calculators | Legal calculators | कानूनी कैलकुलेटर | All the calculators on this website | इस वेबसाइट के सभी कैलकुलेटर
 + g-bail | /articles/bail-kinds-and-procedure/#dates | Default bail date calculator | डिफ़ॉल्ट जमानत की तारीख निकालें | The 60, 90 or 180 days without a charge-sheet | आरोपपत्र के बिना 60, 90 या 180 दिन
@@ -53,7 +53,7 @@
 = g-words, g-help : court words, legal words, legal terms, kanooni shabd, matlab, meaning, vakalatnama, wakalatnama, vakaltnama, peshkar, reader, nakal, certified copy, jirah, cross examination, tankeeh, ijra, ijraay, yathasthiti, status quo, caveat, caviet, decree, वकालतनामा, जिरह, नकल, पेशकार, यथास्थिति, इजराय, कैविएट
 = g-consumer, q-consumer-court : consumer limitation, consumer complaint time, consumer case kab tak, upbhokta kab tak, consumer time limit, consumer calculator
 = g-reply, q-notice-summons : written statement, written statement time, jawab dava, jawabdawa, jawab dawa, javab dava, jawab kab tak, likhit kathan, 30 days reply, 90 days reply, written version, जवाबदावा, लिखित कथन
-= g-interest, a-civil : interest, interest calculator, byaj, byaaj, biyaj, sood, sud, byaj calculator, byaj kitna, byaj ka hisab, 18 percent, 2 percent monthly, udhar ka byaj, ब्याज, सूद
+= g-interest, a-civil : interest, interest calculator, byaj, byaaj, biyaj, sood, sud, byaj calculator, byaj kitna, byaj ka hisab, 18 percent, 2 percent monthly, udhar ka byaj, simple interest, compound interest, chakravriddhi byaj, chakravridhi byaj, sadharan byaj, byaj par byaj, interest formula, ब्याज, सूद, चक्रवृद्धि ब्याज, साधारण ब्याज
 = g-status, g-help : case status, case stetus, status, stetus, my case, mera case, mera mukadma, next date, next hearing, agli tarikh, agli tareekh, agli taarikh, tarikh kab hai, tareekh kab hai, meri tarikh, tarikh pata karna, case ki tarikh, mukadme ki tarikh, mukadme ki sthiti, case number, cnr, cnr number, ecourts, e courts, ecourt, i court, cause list, causelist, court order copy, order dekhna, order copy, case search, मुकदमे की स्थिति, केस स्टेटस, अगली तारीख, सीएनआर, वाद सूची, ई कोर्ट
 = g-papers, g-help : papers, papers to bring, documents, document list, documents required, kagaz, kagaj, kagzat, kagajat, kaghaz, dastavez, dastavej, kaun se kagaz, kya kya kagaz, kya lana hai, checklist, कागज, कागजात, दस्तावेज, कागज़ात
 = g-urgent, g-help : helpline, help line, helpline number, emergency, urgent, urgent help, turant madad, madad chahiye, madad, help, police number, mahila helpline, women helpline, 112, 181, 1090, 1098, हेल्पलाइन, तुरंत सहायता, मदद

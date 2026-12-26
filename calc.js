@@ -27,9 +27,13 @@
       (Kailash v. Nanhku, (2005) 4 SCC 480; Bharat Kalra v. Raj Kishan Chabra, 2022). Commercial suit: 30, up to 120, mandatory
       (SCG Contracts, (2019) 12 SCC 210). Consumer: 30 and 15 more, no further, from receipt of the notice with a copy of the
       complaint (section 38(2)(a) of the 2019 Act; New India Assurance v. Hilli Multipurpose, (2020) 5 SCC 757).
-   7. INTEREST ON MONEY DUE (legal-calculators). Simple interest on actual days, 365 days to the year, the due date left out.
+   7. INTEREST ON MONEY DUE (legal-calculators). Simple and compound interest side by side. Simple: P x R x D / (100 x 365),
+      actual days, the due date left out. Compound: P x (1 + R / (100 x N))^T - P for the T completed periods counted from the due
+      date (N periods a year), then simple interest at days / 365 on the amount then due for the days left over.
       A part payment goes first to interest and then to the principal (Meghraj v. Bayabai, (1969) 2 SCC 274; Gurpreet Singh v.
-      Union of India, (2006) 8 SCC 457). Unpaid interest carries no interest. */
+      Union of India, (2006) 8 SCC 457). In simple interest unpaid interest carries no interest; in
+      compound interest it joins the principal at the end of each period. Compound interest needs a contract or a statute
+      (section 3(3)(c), Interest Act, 1978; D. Khosla & Co. v. Union of India, 2024 INSC 587; section 16, MSMED Act, 2006). */
 const Calc = (() => {
   const D = 864e5, iso = t => new Date(t).toISOString().slice(0, 10);
   const parse = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); if (!m) return null; const t = Date.UTC(+m[1], m[2] - 1, +m[3]); return iso(t) === s && +m[1] > 1899 && +m[1] < 2100 ? t : null; };
@@ -98,7 +102,22 @@ const Calc = (() => {
     a.pays.filter(x => x.amt && x.d <= a.upto).sort((x, y) => x.d - y.d).forEach(x => { run(x.d); paid += x.amt; const i = Math.min(due, x.amt); due -= i; const q = Math.min(p, x.amt - i); p -= q; over += x.amt - i - q; });
     run(a.upto); return { days: (a.upto - a.from) / D, total, paid, principal: p, due, balance: p + due, over, daily: p * a.rate / 36500 };
   };
-  return { D, parse, months, num, divorce, arrears, shares, A, appeal, consumer, reply, interest };
+  // the same, and n: how many times a year unpaid interest is added to the principal (1, 2, 4 or 12)
+  const compound = a => {
+    const step = 12 / a.n, r = a.rate / 100, pays = a.pays.filter(x => x.amt && x.d <= a.upto).sort((x, y) => x.d - y.d);
+    let p = a.sum, due = 0, total = 0, over = 0, at = a.from, k = 0, used = 0, j = 0;
+    const add = f => { const i = p * r * f; due += i; total += i; used += f; }, pay = x => { const i = Math.min(due, x); due -= i; const q = Math.min(p, x - i); p -= q; over += x - i - q; };
+    const run = to => { add(Math.max(0, Math.min((to - at) / D / 365, 1 / a.n - used))); at = to; };
+    for (;;) {
+      const end = months(a.from, step * (k + 1)), stop = Math.min(end, a.upto);
+      while (j < pays.length && pays[j].d < stop) { run(pays[j].d); pay(pays[j++].amt); }
+      if (end > a.upto) break;
+      add(1 / a.n - used); p += due; due = 0; used = 0; at = end; k++;
+    }
+    run(a.upto); while (j < pays.length) pay(pays[j++].amt);
+    return { total, balance: p + due, over, periods: k, left: (a.upto - months(a.from, step * k)) / D, daily: p * r / 365 };
+  };
+  return { D, parse, months, num, divorce, arrears, shares, A, appeal, consumer, reply, interest, compound };
 })();
 if (typeof module !== 'undefined') module.exports = Calc;
 if (typeof document !== 'undefined') {
@@ -264,10 +283,22 @@ if (typeof document !== 'undefined') {
     const pays = []; let stop = false;
     for (let i = 0; i < 4; i++) { const amt = v('a' + i), d = u.date('d' + i); if (!amt) continue; if (!d) { u.err('d' + i, t('Give the date of this payment.', 'इस भुगतान की तारीख भरें।')); stop = true; } else if (d < from) { u.err('d' + i, t('This is before the money became due. Take it off the amount due instead.', 'यह रकम बकाया होने से पहले की है। इसे ऊपर की बकाया रकम में से घटा दें।')); stop = true; } else if (d > upto) { u.err('d' + i, t('This is after the date up to which you are calculating.', 'यह उस तारीख के बाद की है, जिस तक का हिसाब हो रहा है।')); stop = true; } else pays.push({ amt, d }); }
     if (stop) return;
-    const yearly = v('rate') * (u.f('per').value === 'm' ? 12 : 1), o = Calc.interest({ sum: v('sum'), rate: yearly, from, upto, pays });
-    u.card(t('Interest up to ', 'ब्याज, ') + u.day(upto) + t('', ' तक'), u.rs(o.total), [o.days + ' ' + t(o.days === 1 ? 'day' : 'days', 'दिन') + t(' at ', ', ') + Math.round(yearly * 100) / 100 + t('% a year.', '% वार्षिक की दर से।')]);
-    if (o.over > .5) { u.note(t('Everything has been paid by these payments. Paid in excess: ', 'इन भुगतानों से पूरी रकम चुक गई है। अधिक भुगतान: ') + u.rs(o.over) + t('.', '।')); return; }
-    u.card(t('Total due', 'कुल देय'), u.rs(o.balance), [t('Principal ', 'मूलधन ') + u.rs(o.principal) + t(' and interest ', ' और ब्याज ') + u.rs(o.due) + t('.', '।'), o.principal > .5 ? t('Interest for each further day: ', 'आगे के हर दिन का ब्याज: ') + u.rs(o.daily) + t('.', '।') : ''], true);
+    const yearly = v('rate') * (u.f('per').value === 'm' ? 12 : 1), n = +u.f('n').value, q = { sum: v('sum'), rate: yearly, from, upto, pays, n }, o = Calc.interest(q), c = Calc.compound(q);
+    const R = String(Math.round(yearly * 1e4) / 1e4), P = Math.round(q.sum * 100) / 100, amt = '₹' + P.toLocaleString('en-IN'), days = x => x + ' ' + t(x === 1 ? 'day' : 'days', 'दिन');
+    const every = { 1: t('year', 'वर्ष'), 2: t('six months', 'छह महीने'), 4: t('three months', 'तीन महीने'), 12: t('month', 'महीने') }[n];
+    const due = (label, x) => x.over > .5 ? u.card(label, u.rs(0), [t('Everything has been paid. Paid in excess: ', 'पूरी रकम चुक गई है। अधिक भुगतान: ') + u.rs(x.over) + t('.', '।')], true)
+      : u.card(label, u.rs(x.balance), x.balance > .5 ? [t('Interest for each further day: ', 'आगे के हर दिन का ब्याज: ') + u.rs(x.daily) + t('.', '।')] : [], true);
+    u.card(t('Simple interest up to ', 'साधारण ब्याज, ') + u.day(upto) + t('', ' तक'), u.rs(o.total), [days(o.days) + t(' at ', ', ') + R + t('% a year.', '% वार्षिक की दर से।'), pays.length ? t('Worked out by the formula on the principal left after each payment.', 'हर भुगतान के बाद बचे मूलधन पर इसी सूत्र से निकाला गया।') : amt + ' × ' + R + ' × ' + o.days + ' ÷ (100 × 365) = ' + u.rs(o.total)]);
+    due(t('Total due with simple interest', 'साधारण ब्याज सहित कुल देय'), o);
+    const cd = u.card(t('Compound interest up to ', 'चक्रवृद्धि ब्याज, ') + u.day(upto) + t('', ' तक'), u.rs(c.total), [t('Interest added to the principal every ', 'ब्याज हर ') + every + t('. Completed periods: ', ' में मूलधन में जोड़ा गया। पूरी हुई अवधियाँ: ') + c.periods + (c.left ? t(', and ', ', और ') + days(c.left) : '') + t('.', '।')]);
+    if (pays.length) u.add(cd, 'small', '', t('Worked out by the formula on the balance left after each payment.', 'हर भुगतान के बाद बची रकम पर इसी सूत्र से निकाला गया।'));
+    else {
+      const whole = q.sum * Math.pow(1 + yearly / 100 / n, c.periods);
+      if (c.periods) { const w = u.add(cd, 'small', '', amt + ' × (1 + ' + R + ' ÷ ' + (n === 1 ? '100' : '(100 × ' + n + ')') + ')'); u.add(w, 'sup', '', String(c.periods)); w.append(' = ' + u.rs(whole)); }
+      if (c.left) u.add(cd, 'small', '', t('For the last ', 'अंतिम ') + days(c.left) + ': ' + u.rs(whole) + ' × ' + R + ' × ' + c.left + ' ÷ (100 × 365) = ' + u.rs(c.balance - whole));
+    }
+    due(t('Total due with compound interest', 'चक्रवृद्धि ब्याज सहित कुल देय'), c);
+    if (o.total > c.total + .5) u.note(t('Simple interest is counted on the actual days and compound interest on completed periods. For a short time the simple interest can therefore come a little higher.', 'साधारण ब्याज वास्तविक दिनों पर और चक्रवृद्धि ब्याज पूरी हुई अवधियों पर गिना जाता है। इसलिए कम समय में साधारण ब्याज थोड़ा अधिक आ सकता है।'));
     if (pays.length) u.note(t('Each payment has been set first against the interest due on that day and then against the principal. This is the ordinary rule when nothing else was agreed.', 'हर भुगतान पहले उस दिन तक के ब्याज में और फिर मूलधन में घटाया गया है। कुछ और तय न हुआ हो, तो सामान्य नियम यही है।'));
     if (yearly > 24) u.note(t('This rate is above 24 per cent a year. A court may not allow it in full.', 'यह दर 24 प्रतिशत वार्षिक से अधिक है। हो सकता है न्यायालय इसे पूरा न दे।'));
   });

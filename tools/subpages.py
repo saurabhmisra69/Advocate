@@ -27,8 +27,8 @@ CALC = {
   'जिनका चेक बिना भुगतान लौट आया है, उनके लिए। जो तारीखें पता हों वे भरें, और नोटिस तथा परिवाद की अंतिम तारीखें दिख जाएँगी।',
   [('The demand notice has to be sent within 30 days of the bank telling you that the cheque was returned. The day of that information is left out, and a notice on the 31st day is late (Sivakumar v. Natarajan, 2009). The drawer then has 15 days from receiving the notice. If he does not pay, the complaint is filed within one month.',
     'बैंक से चेक लौटने की सूचना मिलने के 30 दिन के भीतर माँग नोटिस भेजना होता है। सूचना वाला दिन नहीं गिना जाता, और 31वें दिन भेजा गया नोटिस देर से माना जाता है (शिवकुमार बनाम नटराजन, 2009)। नोटिस मिलने के बाद चेक देने वाले के पास 15 दिन होते हैं। वह भुगतान न करे, तो एक माह के भीतर परिवाद दायर होता है।'),
-   ('Courts have counted that one month in slightly different ways. The calculator shows the earlier and safer date. A notice that was refused or came back "unclaimed" is ordinarily treated as served (K. Bhaskaran, 1999).',
-    'इस एक माह की गिनती न्यायालयों ने थोड़े अलग ढंग से की है। कैलकुलेटर पहले वाली, यानी सुरक्षित तारीख दिखाता है। जो नोटिस लेने से मना किया गया हो या "अनक्लेम्ड" लिखकर लौटा हो, उसे सामान्यतः तामील माना जाता है (के. भास्करन, 1999)।')],
+   ('Courts have counted that one month in slightly different ways. The calculator shows the earlier and safer date. A notice that was refused or came back "unclaimed" is ordinarily treated as served (K. Bhaskaran, (1999) 7 SCC 510; C.C. Alavi Haji, (2007) 6 SCC 555, three Judges).',
+    'इस एक माह की गिनती न्यायालयों ने थोड़े अलग ढंग से की है। कैलकुलेटर पहले वाली, यानी सुरक्षित तारीख दिखाता है। जो नोटिस लेने से मना किया गया हो या "अनक्लेम्ड" लिखकर लौटा हो, उसे सामान्यतः तामील माना जाता है (के. भास्करन, (1999) 7 एससीसी 510; सी.सी. अलावी हाजी, (2007) 6 एससीसी 555, तीन न्यायाधीश)।')],
   'cheque-bounce-section-138', ['q-cheque-time']),
  'bail': ('default-bail-date', 'Default Bail Date Calculator, 60 or 90 Days',
   'Default bail calculator under section 187(3) BNSS: the day on which 60, 90 or 180 days from the first remand end and the right to default bail arises.',
@@ -122,8 +122,8 @@ CALC = {
   'Interest on money due', 'बकाया रकम पर ब्याज',
   'For money lent, an unpaid bill or any other sum due. Simple and compound interest are shown side by side.',
   'उधार दी गई रकम, बकाया बिल या किसी और देय राशि के लिए। साधारण और चक्रवृद्धि ब्याज साथ-साथ दिखते हैं।',
-  [('A part payment goes first towards the interest and then towards the principal, unless the parties agreed otherwise (Meghraj v. Bayabai, (1969) 2 SCC 274). Enter each payment with its date, and the calculator applies this rule.',
-    'बीच में मिला भुगतान पहले ब्याज में और फिर मूलधन में जाता है, जब तक पक्षकारों ने कुछ और तय न किया हो (मेघराज बनाम बयाबाई, (1969) 2 एससीसी 274)। हर भुगतान उसकी तारीख के साथ भरें, कैलकुलेटर यही नियम लगाता है।')],
+  [('A part payment goes first towards the interest and then towards the principal, unless the parties agreed otherwise (Meghraj v. Bayabai, (1969) 2 SCC 274, followed in I.C.D.S. Ltd. v. Smithaben H. Patel, (1999) 3 SCC 80). Enter each payment with its date, and the calculator applies this rule.',
+    'बीच में मिला भुगतान पहले ब्याज में और फिर मूलधन में जाता है, जब तक पक्षकारों ने कुछ और तय न किया हो (मेघराज बनाम बयाबाई, (1969) 2 एससीसी 274, जिसका अनुसरण आई.सी.डी.एस. लिमिटेड बनाम स्मिताबेन एच. पटेल, (1999) 3 एससीसी 80 में हुआ)। हर भुगतान उसकी तारीख के साथ भरें, कैलकुलेटर यही नियम लगाता है।')],
   None, []),
 }
 SECTIONS = '302 304 307 323 354 376 379 406 420 498A 504 506'.split()

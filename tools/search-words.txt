@@ -4,13 +4,13 @@
 # A result is an article's folder name, q-... for a question on the FAQ page (its id there), or an id from the + lines.
 # Spelling need not be exact: jamanat, zamanat, jamaanat are treated alike. Several words together are written as one phrase.
 
-+ a-criminal | profile#areas | Criminal cases | आपराधिक मामले | Bail, anticipatory bail, discharge, revision and quashing | जमानत, अग्रिम जमानत, उन्मोचन, निगरानी और कार्यवाही निरस्त कराना
++ a-criminal | profile#areas | Criminal cases | आपराधिक मामले | Bail, anticipatory bail, FIR quashing, discharge, trials, appeals and revisions | जमानत, अग्रिम जमानत, एफ.आई.आर. निरस्त कराना, उन्मोचन, विचारण (ट्रायल), अपील और पुनरीक्षण
 + a-special | profile#areas | Special Acts | विशेष अधिनियम | NDPS, anti-corruption, Gangsters Act and SC/ST Act | एनडीपीएस, भ्रष्टाचार निवारण, गैंगस्टर एक्ट और एससी/एसटी एक्ट
-+ a-high | profile#areas | High Court | उच्च न्यायालय | Writ petitions, revision and quashing | रिट याचिका, निगरानी और कार्यवाही निरस्त कराना
++ a-high | profile#areas | High Court | उच्च न्यायालय | Writ petitions, appeals, revision and quashing | रिट याचिका, अपील, पुनरीक्षण और कार्यवाही निरस्त कराना
 + a-family | family | Family cases | पारिवारिक मामले | Divorce, maintenance, custody, domestic violence and 498A | तलाक, भरण-पोषण, अभिरक्षा, घरेलू हिंसा और 498A
-+ a-property | profile#areas | Property and succession | संपत्ति और उत्तराधिकार | Partition suits, injunctions, succession and wills | बँटवारे के वाद, निषेधाज्ञा, उत्तराधिकार और वसीयत
-+ a-civil | profile#areas | Civil suits and recovery of money | दीवानी वाद और धन की वसूली | Recovery of money, contracts, arbitration and execution of awards | धन की वसूली, अनुबंध, मध्यस्थता और अवॉर्ड का निष्पादन
-+ a-cheque | profile#areas | Dishonour of cheques | चेक अनादर | Cheque bounce cases | चेक बाउंस के मामले
++ a-property | profile#areas | Property and succession | संपत्ति और उत्तराधिकार | Property disputes, partition, stay (injunction), succession and wills | संपत्ति विवाद, बँटवारा, स्टे (निषेधाज्ञा), उत्तराधिकार और वसीयत
++ a-civil | profile#areas | Civil suits and recovery of money | दीवानी वाद और धन की वसूली | Recovery of money, contracts, arbitration, civil trials, appeals and revisions | धन की वसूली, अनुबंध, मध्यस्थता, दीवानी विचारण (ट्रायल), अपील और पुनरीक्षण
++ a-cheque | profile#areas | Cheque bounce | चेक बाउंस | Cheque bounce cases (Section 138) | चेक बाउंस के मामले (धारा 138)
 + a-consumer | profile#areas | Consumer and RERA | उपभोक्ता और रेरा | Consumer cases and builder disputes | उपभोक्ता मामले और बिल्डर से विवाद
 + a-defame | profile#areas | Defamation and cheating complaints | मानहानि और धोखाधड़ी के परिवाद | Complaint cases before the Magistrate | मजिस्ट्रेट के समक्ष परिवाद
 + a-society | profile#areas | Housing societies and residents' associations | आवासीय सोसायटी और निवासी संघ | Disputes and advice | विवाद और सलाह

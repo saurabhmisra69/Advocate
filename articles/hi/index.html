@@ -53,7 +53,7 @@ let got=0;const L=()=>{if(got)return;got=1;fetch(G+'spreadsheets/d/e/2PACX-1vRyC
 const find=()=>{const v=$('q').value,r=v.trim().length>1&&typeof SiteSearch==="object"?SiteSearch.find(v):null,k=r&&new Set(r.filter(x=>x.t==='a').map(x=>x.id));let n=0;
   for(const g of document.querySelectorAll('.g')){let m=0;for(const li of g.querySelectorAll('li')){const y=!k||k.has(li.querySelector('.al').getAttribute('href').split('/')[2]);li.style.display=y?'':'none';m+=y}g.hidden=!!k&&!m;n+=m}
   $('none').hidden=!k||n>0};
-$('q').oninput=find;}</script><script defer src="/search.js?v=5129ff16"></script>
+$('q').oninput=find;}</script><script defer src="/search.js?v=54ab406f"></script>
 </section>
 
 

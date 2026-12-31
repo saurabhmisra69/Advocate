@@ -17,7 +17,7 @@ CALC = {
     'आदेश वाला दिन गिनती में नहीं आता। यदि प्रमाणित प्रति का आवेदन समय के भीतर दिया गया हो, तो आवेदन से नकल तैयार होने तक के दिन जोड़े जाते हैं, और वे दोनों दिन भी गिने जाते हैं (धारा 12, परिसीमा अधिनियम, 1963)। अंतिम तारीख बीतने के बाद नकल का आवेदन दिया हो, तो कुछ नहीं जुड़ता।'),
    ('Family Court decrees need care. The Hindu Marriage Act says 90 days, but for a decree of the Family Court the period is 30 days (Abhinav Shukla v. Neha Dixit, First Appeal No. 129 of 2024, Lucknow Bench, 11 July 2024). The calculator goes by 30.',
     'परिवार न्यायालय की डिक्री में सावधानी चाहिए। हिंदू विवाह अधिनियम में 90 दिन लिखे हैं, पर परिवार न्यायालय की डिक्री के लिए अवधि 30 दिन है (अभिनव शुक्ला बनाम नेहा दीक्षित, प्रथम अपील संख्या 129 वर्ष 2024, लखनऊ पीठ, 11 जुलाई 2024)। कैलकुलेटर 30 दिन ही मानता है।')],
-  None, []),
+  'appeal-and-revision-difference', []),
  'cheque': ('cheque-bounce-dates', 'Cheque Bounce Date Calculator, Section 138',
   'Cheque bounce date calculator under section 138: the last date for the demand notice, the last date for payment and the last date for the complaint.',
   'चेक बाउंस की तारीखें निकालें, धारा 138',

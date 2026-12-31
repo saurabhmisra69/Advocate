@@ -15,8 +15,8 @@
       Succession Act, 1956. Children of a grandchild who also died are not worked out.
    4. LAST DATE FOR APPEAL OR REVISION (legal-calculators). Period and section are given with each entry of A below. The day of
       the order is left out and the days from the application for the certified copy till it is ready are added, both days
-      included (section 12, Limitation Act; India House v. Kishan N. Lalwani, 2002 INSC 558). Nothing is added when the copy
-      was applied for after the last date. Family Court: 30 days (Arunoday Singh v. Lee Anne Elton, SLP (C) 10751 of 2021,
+      included (section 12, Limitation Act; India House v. Kishan N. Lalwani, 2002 INSC 558). This holds even when the
+      copy was applied for after the period had run out (India House, paras 7 and 10). Family Court: 30 days (Arunoday Singh v. Lee Anne Elton, SLP (C) 10751 of 2021,
       followed in Abhinav Shukla v. Neha Dixit, First Appeal 129 of 2024, Lucknow, 11.07.2024). Victim's appeal: 90 days, 60 in a
       complaint case (Mast Ram Tiwari, Full Bench, 19.01.2018). SC/ST Act: the bar after 180 days was struck down (Full Bench, 2018).
    5. LAST DATE FOR A CONSUMER COMPLAINT (legal-calculators). Section 69, Consumer Protection Act, 2019: two years from the cause
@@ -88,7 +88,7 @@ const Calc = (() => {
     if (start === 'o' && ap) {
       if (ap < d) return { err: 'apEarly' }; if (ap > today) return { err: 'apFuture' };
       if (rd && rd < ap) return { err: 'rdEarly' }; if (rd && rd > today) return { err: 'rdFuture' };
-      if (ap > o.base) o.lateCopy = true; else if (rd) o.excl = (rd - ap) / D + 1 - (ap === d ? 1 : 0); else o.wait = true;
+      if (ap > o.base) o.lateCopy = true; if (rd) o.excl = (rd - ap) / D + 1 - (ap === d ? 1 : 0); else o.wait = true;
     }
     o.last = o.base + o.excl * D; return o;
   };
@@ -228,7 +228,7 @@ if (typeof document !== 'undefined') {
     o2: ['the National Consumer Commission', 'राष्ट्रीय उपभोक्ता आयोग', 'Section 51, Consumer Protection Act, 2019', 'धारा 51, उपभोक्ता संरक्षण अधिनियम, 2019', 'This is for an order in a complaint filed before the State Commission itself. A party ordered to pay must first deposit half of the amount.', 'यह उस आदेश के लिए है जो सीधे राज्य आयोग में दायर परिवाद में हुआ हो। जिसे भुगतान का आदेश हुआ है, उसे पहले आधी राशि जमा करनी होगी।'],
     o3: ['the Real Estate Appellate Tribunal', 'रियल एस्टेट अपीलीय अधिकरण', 'Section 44(2), Real Estate (Regulation and Development) Act, 2016', 'धारा 44(2), भू-संपदा (विनियमन और विकास) अधिनियम, 2016', 'A builder must first deposit the amount payable to the allottee.', 'बिल्डर को पहले आवंटी को देय राशि जमा करनी होगी।'],
     o4: ['the High Court', 'उच्च न्यायालय', 'Section 58, Real Estate (Regulation and Development) Act, 2016', 'धारा 58, भू-संपदा (विनियमन और विकास) अधिनियम, 2016', 'Only on the grounds of a second appeal, that is, a substantial question of law.', 'केवल द्वितीय अपील के आधारों पर, यानी विधि के सारवान प्रश्न पर।'],
-    o5: ['the Rent Tribunal', 'किराया अधिकरण', 'Section 35(1), U.P. Regulation of Urban Premises Tenancy Act, 2021', 'धारा 35(1), उत्तर प्रदेश नगरीय परिसर किरायेदारी विनियमन अधिनियम, 2021', 'Half of the amount payable under the order must be deposited first.', 'आदेश में देय राशि का आधा पहले जमा करना होगा।'],
+    o5: ['the Rent Tribunal', 'किराया अधिकरण', 'Section 35(1), U.P. Regulation of Urban Premises Tenancy Act, 2021', 'धारा 35(1), उत्तर प्रदेश नगरीय परिसर किरायेदारी विनियमन अधिनियम, 2021', 'Half of the amount payable under the order must first be deposited with the Rent Authority, and the receipt filed with the appeal (Mayank Mittal v. District Judge, Allahabad High Court, 15 March 2024).', 'आदेश में देय राशि का आधा पहले किराया प्राधिकारी के पास जमा करना होगा और उसकी रसीद अपील के साथ लगानी होगी (मयंक मित्तल बनाम जिला न्यायाधीश, इलाहाबाद उच्च न्यायालय, 15 मार्च 2024)।'],
     o6: ['the High Court', 'उच्च न्यायालय', 'Section 173, Motor Vehicles Act, 1988', 'धारा 173, मोटर यान अधिनियम, 1988', 'The party ordered to pay deposits Rs. 25,000 or half the award, whichever is less. No appeal lies if the amount in dispute is below one lakh rupees.', 'जिसे भुगतान का आदेश हुआ है, वह ₹25,000 या आधी राशि, जो कम हो, जमा करता है। विवादित राशि एक लाख रुपये से कम हो, तो अपील नहीं होती।']
   };
   Calc.box('appeal', u => () => {
@@ -243,7 +243,7 @@ if (typeof document !== 'undefined') {
       past ? '!' + t('This date has passed.', 'यह तारीख बीत चुकी है।') : left === 0 ? '!' + t('This is today.', 'यह तारीख आज ही है।') : left + t(left === 1 ? ' day left.' : ' days left.', ' दिन शेष।')], true);
     u.card(t('Goes to', 'कहाँ जाएगा'), a[L], [a[2 + L]]);
     if (o.wait) u.note(t('The copy is not ready yet. Every day from the application till the day it is ready will be added to this date.', 'नकल अभी तैयार नहीं है। आवेदन के दिन से नकल तैयार होने तक का हर दिन इस तारीख में जुड़ेगा।'));
-    if (o.lateCopy) u.note(t('The copy was applied for after the last date, so its days have not been added here. File at once, with an application explaining the delay.', 'नकल का आवेदन अंतिम तारीख के बाद दिया गया, इसलिए उसके दिन यहाँ नहीं जोड़े गए हैं। तुरंत दायर करें और साथ में देरी का कारण बताने वाला आवेदन दें।'));
+    if (o.lateCopy) u.note(t('The copy was applied for after the period had run out. The days taken for the copy are still left out of the count (India House v. Kishan N. Lalwani, 2002), but the days lost before applying for it are not. File at once.', 'नकल का आवेदन अवधि बीत जाने के बाद दिया गया। नकल में लगे दिन तब भी गिनती से बाहर रहते हैं (इंडिया हाउस बनाम किशन एन. लालवानी, 2002), पर आवेदन से पहले बीते दिन बाहर नहीं रहते। तुरंत दायर करें।'));
     if (past) u.note(t('It can still be filed, with an application to condone the delay. The reason for the delay has to be explained and supported by an affidavit, and the court may or may not accept it.', 'देरी माफ करने के आवेदन के साथ इसे अब भी दायर किया जा सकता है। देरी का कारण शपथपत्र के साथ बताना होगा। न्यायालय उसे स्वीकार कर भी सकता है और नहीं भी।'));
     if (a[4 + L]) u.note(a[4 + L]);
   });

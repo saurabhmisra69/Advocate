@@ -244,7 +244,7 @@ for p, (a, te, de, th, dh) in P.items():
 <title>{e(t)}</title>
 <meta name="description" content="{e(d)}">
 <link rel="canonical" href="{u}"><link rel="alternate" hreflang="en" href="{S}{path(p, 'en')}"><link rel="alternate" hreflang="hi" href="{S}{path(p, 'hi')}"><link rel="alternate" hreflang="x-default" href="{S}{path(p, 'en')}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Saurabh Misra, Advocate"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{S}/share/home.jpg"><meta property="og:image:width" content="1018"><meta property="og:image:height" content="534"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Saurabh Misra, Advocate"><meta property="og:title" content="{e(t)}"><meta property="og:description" content="{e(d)}"><meta property="og:url" content="{u}"><meta property="og:image" content="{S}/share/saurabh-misra.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="628"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)}</script>
 '''
         if p == 'home' and l == 'en':   # old addresses such as /#form, and readers who chose Hindi

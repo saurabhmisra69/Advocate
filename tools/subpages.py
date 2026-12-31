@@ -231,7 +231,7 @@ def make(P, N, H, faq_html, art, ipc):
             else: b += el('p', x, y)
         more = ([link(f'/articles/{article}/', *art[article])] if article else []) + [qlink(q) for q in faqs]
         if more: b += el('h2', 'Read more', 'और पढ़ें') + lis(more)
-        s = {'cheque': '<script defer src="/cheque-dates.js?v=2"></script>', 'bail': '<script defer src="/default-bail.js?v=2"></script>'}.get(n, '<script defer src="/calc.js"></script>' + ('<script defer src="/ipc-bns.js"></script>' if n == 'ipc' else ''))
+        s = {'cheque': '<script defer src="/cheque-dates.js?v=3"></script>', 'bail': '<script defer src="/default-bail.js?v=2"></script>'}.get(n, '<script defer src="/calc.js"></script>' + ('<script defer src="/ipc-bns.js"></script>' if n == 'ipc' else ''))
         out[KEY[n]] = f'<section class="page" data-p="{KEY[n]}">\n{b}{WHEN}</div></div>{s}\n</section>\n'
     for q, (a, te, th, c) in FAQ.items():
         en, hi, ans = qs[q]

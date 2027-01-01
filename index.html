@@ -11,7 +11,7 @@
 <script>{const o={"profile": "profile", "advice": "written-legal-opinion", "family": "family-law", "criminal": "criminal-cases", "special": "special-acts", "highcourt": "high-court-lucknow-bench", "district": "district-courts-lucknow", "property": "property-and-succession", "civil": "cheque-bounce-and-civil-suits", "consumer": "consumer-and-rera", "rera": "rera-builder-disputes", "rwa": "residents-welfare-associations", "cases": "strategic-litigation", "articles": "articles", "help": "help-for-litigants", "calculators": "legal-calculators", "faq": "faq", "form": "consultation-form", "meeting": "request-a-meeting", "contact": "contact", "disclaimer": "disclaimer"},h=location.hash.slice(1);let l="";try{l=localStorage.getItem("lang")==="hi"?"hi/":""}catch(e){}if(o[h])location.replace("/"+o[h]+"/"+l);else if(l&&(!h||h==="home"))location.replace("/hi/")}</script>
 <link rel="icon" href="/icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Mukta:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=feb74a91">
+<link rel="stylesheet" href="/site.css?v=6b809fd7">
 </head>
 <body data-at="home">
 <div class="top"><div class="lg" role="group" aria-label="Language"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><a href="/" lang="en" data-l="en" aria-current="page">English</a><a href="/hi/" lang="hi" data-l="hi">हिन्दी</a></div></div>
@@ -80,6 +80,22 @@ T.addEventListener('scroll',num,{passive:true});addEventListener('resize',num);T
 const z=g('cz');z.addEventListener('mouseenter',()=>hold=true);z.addEventListener('mouseleave',()=>hold=false);z.addEventListener('focusin',()=>hold=true);z.addEventListener('focusout',()=>hold=false);
 if(window.IntersectionObserver)new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)num()},{threshold:.4}).observe(T);set(on);
 setInterval(()=>{if(on&&!hold&&seen&&!document.hidden)go(1)},5000)}</script><p class="rep">The pictures are representative. Some pictures are computer-generated and show no real person or case.</p><p style="margin:18px 0 0"><a class="btn" href="/articles/">View all articles</a></p><p style="margin:16px 0 0"><a href="/faq/">Common questions, with short answers</a></p></div></div>
+<div class="band" style="padding-top:0"><div class="in"><div id="tl" class="tl" hidden><h2>Topics suggested by readers</h2><ul id="tl-u"></ul><p id="tl-m" hidden><a href="/articles/">See all suggested topics</a></p></div>
+<form class="tq" id="tq" novalidate><h2>Suggest a topic for an article</h2>
+<p>Which legal subject would you like to read about? You will be told by email when the article is posted.</p>
+<label for="tq-text">Topic</label><input id="tq-text" type="text" maxlength="150" autocomplete="off" placeholder="For example, eviction without notice"><p class="er2" id="tq-e-text" role="alert" hidden>Please write the topic.</p>
+<div class="two"><div><label for="tq-name">Name</label><input id="tq-name" type="text" maxlength="60" autocomplete="name"><p class="er2" id="tq-e-name" role="alert" hidden>Please write your name.</p></div>
+<div><label for="tq-city">City</label><input id="tq-city" type="text" maxlength="60" autocomplete="address-level2"><p class="er2" id="tq-e-city" role="alert" hidden>Please write your city.</p></div></div>
+<label for="tq-email">Email address</label><input id="tq-email" type="email" inputmode="email" maxlength="120" autocomplete="email"><p class="er2" id="tq-e-email" role="alert" hidden>Please write a correct email address.</p>
+<p class="hp" aria-hidden="true"><label for="tq-trap">Leave this empty</label><input id="tq-trap" type="text" tabindex="-1" autocomplete="off"></p>
+<ul><li>Write only the topic. Do not write any person's name, any allegation, or the details of your case.</li>
+<li>This is not for legal advice. For an opinion on your own case, please see <a href="/written-legal-opinion/">Written legal opinion</a>.</li>
+<li>Your topic is first seen only by the chambers. If approved, it is shown here with your name and city, and may be reworded or removed. Not every topic can be taken up.</li>
+<li>Your email address is never shown on the website. It is removed from our list once you have been told about the article.</li></ul>
+<label class="ag"><input id="tq-agree" type="checkbox"><span>I agree to this, and to being told about the article by email.</span></label><p class="er2" id="tq-e-agree" role="alert" hidden>Please tick this box to send the topic.</p>
+<button class="btn" type="submit">Send the topic</button>
+<p class="ok2" id="tq-ok" role="status" hidden>Thank you. The chambers have received your topic. You will be told by email when the article is posted.</p><p class="er2" id="tq-x" role="alert" hidden><span>The topic could not be sent. Please try again after some time, or</span> <a id="tq-w" href="https://wa.me/919554931312" target="_blank" rel="noopener">send it on WhatsApp</a>.</p></form>
+</div></div>
 <div class="band" id="rc" style="padding-top:0" hidden><div class="in"><h2>Readers' comments on the articles</h2><p>Written by readers on this website.</p><ul class="cml" id="rc-l" tabindex="0"></ul></div></div>
 <div class="band"><div class="in"><h2>The High Court</h2><div class="pics">
 <figure><img src="/hc-lucknow.webp" width="1018" height="573" alt="The High Court at Lucknow, Gomti Nagar" loading="lazy"><figcaption>The High Court at Lucknow, Gomti Nagar</figcaption></figure>

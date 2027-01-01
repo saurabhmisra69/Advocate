@@ -167,7 +167,7 @@ def links(t, l):
     if l == 'hi': t = re.sub(r'(<a class="al" href="/(?:articles|faq|legal-calculators)/(?:(?!hi/)[a-z0-9-]+/)?)(#[a-z]+)?"', lambda m: m.group(1) + 'hi/' + (m.group(2) or '') + '"', t)
     return t
 
-src = rd('tools/site.html')
+src = rd('tools/site.html').replace('<!--topicbox-->', rd('tools/topic-box.html'))   # the topic box stands on Articles and on Home
 css = '\n'.join(re.findall(r'<style>(.*?)</style>', src, re.S)); wr('site.css', css)
 ver = hashlib.sha1(css.encode()).hexdigest()[:8]
 body = re.sub(r'<style>.*?</style>\n?', '', src[src.index('<body>') + 6:], flags=re.S)
@@ -181,6 +181,7 @@ for k in sorted(os.listdir('articles')):
     if os.path.isfile(f'articles/{k}/hi/index.html'):
         heads[k] = tuple(json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', rd(f'articles/{k}/{x}index.html'), re.S).group(1))['@graph'][0]['headline'] for x in ('', 'hi/'))
 heads.pop('hi', None)
+wr('articles/list.json', json.dumps(heads, ensure_ascii=False, separators=(',', ':')))   # the chambers' page picks a posted article from this
 ipc = dict(re.findall(r'^([0-9A-Z]+)\|([^|\n]*)\|', rd('ipc-bns.js').split('const IPC = `')[1].split('`')[0], re.M))
 subs, _ = subpages.make(P, N, H, part['faq'], heads, ipc); part.update(subs)
 # The FAQ page shows the short answer of tools/subpages.py. The full answer is on the question's own page, linked under it.

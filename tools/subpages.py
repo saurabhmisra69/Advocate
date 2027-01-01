@@ -186,8 +186,8 @@ SHORT = {
   'हाँ, मकान, प्लॉट और अन्य संपत्ति में उसका अधिकार पुत्र के बराबर है। उत्तर प्रदेश की कृषि भूमि का नियम अलग है।'),
  'q-unregistered-will': ('Yes. Registration is optional. The maker must be of sound mind and must sign the will, and two witnesses must attest it.',
   'हाँ। पंजीकरण वैकल्पिक है। वसीयत करने वाला स्वस्थचित्त हो और हस्ताक्षर करे, और दो गवाह उसे सत्यापित करें।'),
- 'q-tenant': ('In towns and cities of Uttar Pradesh he can apply to the Rent Authority. He must not cut the water or electricity or put his own lock.',
-  'उत्तर प्रदेश के नगरों में वह किराया प्राधिकरण को आवेदन दे सकता है। वह पानी या बिजली नहीं काट सकता और अपना ताला नहीं लगा सकता।'),
+ 'q-tenant': ("It depends on the rent and the age of the building, and the law is before the Hon'ble Supreme Court. He must not cut the water or electricity or put his own lock.",
+  'यह किराये और भवन की आयु पर निर्भर है, और कानून माननीय उच्चतम न्यायालय के समक्ष है। वह पानी या बिजली न काटे और अपना ताला न लगाए।'),
  'q-adverse-possession': ('Not by living there alone. He must have held it openly and continuously for 12 years as his own, against the true owner.',
   'केवल रहने से नहीं। उसका कब्ज़ा 12 वर्ष तक खुला और लगातार, और असली मालिक के विरुद्ध अपना मानकर, रहा हो।'),
  'q-cheque-time': ('The notice goes within 30 days of the bank\'s information, the drawer has 15 days to pay, and the complaint is filed within one month after that.',
@@ -238,7 +238,7 @@ def make(P, N, H, faq_html, art, ipc):
         m = re.match(r'<p data-hi="([^"]*)">(.*?)</p>', ans, re.S)
         def short(t, stop, own):
             t = html.unescape(re.sub('<[^>]+>', '', t)); r = ''
-            for s in re.split(r'(?<=[%s]) ' % stop, t):
+            for s in re.split(r'(?<!U\.P\.)(?<=[%s]) ' % stop, t):
                 if r and len(r) + len(s) > 158: break
                 r = (r + ' ' + s).strip()
             return r if 90 < len(r) < 175 else own

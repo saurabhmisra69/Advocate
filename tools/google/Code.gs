@@ -103,6 +103,12 @@ function act(id, k, what, text, article) {
       return { ok: true, msg: 'Approved. It will show on the website within a minute.', item: view_(r) };
     }
     if (what === 'delete') { put_(r, 'status', 'Deleted'); return { ok: true, msg: 'Deleted. It is not on the website.', item: view_(r) }; }
+    if (what === 'article') { // a wrongly chosen article is corrected, or its link taken off
+      const a = String(article || ''); if (r.kind !== 'topic' || r.status !== 'Posted') return { ok: false, msg: 'This topic has no article yet.' };
+      if (a && !/^[a-z0-9-]+$/.test(a)) return { ok: false, msg: 'Please choose the article again.' };
+      put_(r, 'article', a); if (!a) put_(r, 'status', 'Approved');
+      return { ok: true, msg: a ? 'The article is corrected on the website. No email was sent.' : 'The link is taken off. The topic stays on the website.', item: view_(r) };
+    }
     if (what === 'letter' || what === 'post' || what === 'send') {
       const a = String(article || ''); if (r.kind !== 'topic' || r.status !== 'Approved') return { ok: false, msg: 'Approve the topic first.' };
       if (!/^[a-z0-9-]+$/.test(a)) return { ok: false, msg: 'Please choose the article first.' };
@@ -137,7 +143,10 @@ function client_(items, k, go, site) {
     const c = el('div', null, 'c'), t = it.kind === 'topic', msg = el('p', '', 'g'); msg.setAttribute('role', 'status');
     const again = r => { const n = card(r.item); n.querySelector('.g').textContent = r.msg; c.replaceWith(n); };
     c.append(el('small', (t ? 'Topic' : 'Comment on: ' + it.article.replace(/-/g, ' ')) + ' | ' + it.day.split('-').reverse().join('.') + ' | ' + ({ New: 'Waiting for you', Approved: 'On the website', Posted: 'Article posted', Deleted: 'Deleted' })[it.status]));
-    if (it.status === 'Posted') { c.append(el('p', it.text), el('small', it.name + ', ' + it.city + (it.emailed ? ' | told by email on ' + it.emailed.split('-').reverse().join('.') : ''))); }
+    if (it.status === 'Posted') { c.append(el('p', it.text), el('small', it.name + ', ' + it.city + (it.emailed ? ' | told by email on ' + it.emailed.split('-').reverse().join('.') : '')));
+      const s = el('select'), h = el('label', 'Article shown with it'), sv = el('button', 'Save the article', 'm'), x = el('button', 'Remove from the website');
+      s.append(new Option('No article yet (take off the link)', '')); Object.keys(arts).forEach(a => s.append(new Option(arts[a][0], a))); if (!arts[it.article]) s.append(new Option(it.article, it.article)); s.value = it.article; h.append(s);
+      sv.onclick = () => call(c, sv, [it.id, k, 'article', '', s.value], again); x.onclick = () => call(c, x, [it.id, k, 'delete'], again); c.append(el('br'), h, sv, x); }
     else {
       const l = el('label', t ? 'Words to be shown (you may correct them)' : 'Comment (you may shorten it)'), w = el('textarea'); w.value = it.text; w.rows = t ? 2 : 4; l.append(w); c.append(el('br'), l, el('p', it.name + (it.city ? ', ' + it.city : '')));
       if (it.email) c.append(el('p', it.email));
